@@ -1,0 +1,178 @@
+/* ============================================
+   OPTIONS PAGE - WORKSPACE CHOOSER
+   ============================================ */
+
+.options-page-shell {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f9f3e8 0%, #f0e7dd 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: #5e4b3c;
+}
+
+.options-container {
+    max-width: 900px;
+    width: 100%;
+}
+
+.options-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.options-brand-logo {
+    display: block;
+    width: 142px;
+    height: auto;
+    margin: 0 auto 0.75rem;
+    border-radius: 12px;
+}
+
+.options-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    margin: 0;
+    color: #5e4b3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.options-header p {
+    color: #8b7a6b;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.option-card {
+    background: rgba(255, 252, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid #ede0d4;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.option-card.active {
+    cursor: pointer;
+}
+
+.option-card.active:hover {
+    transform: translateY(-8px);
+    border-color: #cbb59b;
+    box-shadow: 0 20px 40px rgba(100, 70, 40, 0.15);
+}
+
+.option-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.option-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.option-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #5e4b3c;
+    margin-bottom: 0.5rem;
+}
+
+.option-card p {
+    color: #8b7a6b;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.feature-list {
+    margin-top: 1rem;
+    text-align: left;
+    padding-left: 1rem;
+}
+
+.feature-list li {
+    color: #8b7a6b;
+    font-size: 0.82rem;
+    margin: 0.35rem 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.feature-list li i {
+    color: #4caf50;
+    font-size: 0.72rem;
+}
+
+.feature-list li i.gray {
+    color: #ccc;
+}
+
+.coming-soon-badge {
+    display: inline-block;
+    background: #ff9800;
+    color: white;
+    padding: 0.25rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    margin-top: 0.8rem;
+}
+
+.study-badge {
+    display: inline-block;
+    background: #cbb59b;
+    color: white;
+    padding: 0.25rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    margin-top: 0.8rem;
+}
+
+.options-back-button {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.options-back-button button {
+    background: transparent;
+    border: 1px solid #ede0d4;
+    padding: 0.55rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #8b7a6b;
+    transition: all 0.2s;
+}
+
+.options-back-button button:hover {
+    background: #f3ebe1;
+}
+
+@media (max-width: 700px) {
+    .options-page-shell {
+        padding: 1rem;
+    }
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .option-card {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,1421 @@
+.wj-section {
+    margin-top: 1.15rem;
+    background: rgba(var(--card-bg-rgb, 255, 250, 244), 0.94) !important;
+    color: var(--text-primary, #2b1e16) !important;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.55) !important;
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    backdrop-filter: blur(10px);
+}
+
+.wj-section h2,
+.wj-section h3,
+.wj-section strong {
+    color: var(--text-primary, #2b1e16) !important;
+}
+
+.wj-section p,
+.wj-section .wj-card-foot {
+    color: var(--text-secondary, #5e4b3c) !important;
+}
+
+.wj-section-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.wj-optin-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.wj-optin-card h2 {
+    margin: 0 0 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wj-optin-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+.wj-optin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.wj-section-head h2 {
+    margin: 0 0 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wj-section-head p {
+    margin: 0 0 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.wj-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem;
+}
+
+.wj-cards-grid.single {
+    grid-template-columns: 1fr;
+}
+
+.wj-journal-card {
+    display: flex;
+    gap: 0.95rem;
+    align-items: center;
+    padding: 0.85rem;
+    border-radius: 16px;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.45);
+    background: rgba(var(--bg-secondary-rgb, 250, 243, 236), 0.65);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wj-journal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+}
+
+.wj-journal-cover-mini {
+    position: relative;
+    width: 82px;
+    height: 116px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.wj-journal-cover-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wj-card-lock-pill {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    padding: 0.16rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(20, 14, 10, 0.82);
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.wj-journal-card-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.wj-journal-card-info h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.wj-journal-card-info p {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.wj-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.wj-open-pill {
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+/* Modal & Book Viewer */
+.wj-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(14, 10, 8, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.wj-book-shell {
+    width: min(1060px, 96vw);
+    height: min(92vh, 760px);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-primary, #faf4ec);
+    color: var(--text-primary, #3d2817);
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.55);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* The cover is a single page, so the dialog contracts instead of leaving empty sides. */
+.wj-book-shell.is-cover {
+    width: min(520px, calc((92vh - 150px) * 0.707), 96vw);
+}
+
+.wj-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.45);
+    background: rgba(var(--bg-secondary-rgb, 244, 234, 222), 0.75);
+}
+
+.wj-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.wj-topbar-title strong {
+    display: block;
+    font-size: 0.96rem;
+}
+
+.wj-topbar-title small {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.wj-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.wj-tool-btn,
+.wj-primary-btn {
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.75);
+    color: var(--text-primary);
+    border-radius: 999px;
+    padding: 0.34rem 0.75rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.wj-tool-btn.active,
+.wj-tool-btn.primary,
+.wj-primary-btn {
+    background: var(--accent-dark, #7c4f35);
+    border-color: var(--accent-dark, #7c4f35);
+    color: #fff;
+}
+
+.wj-tool-btn.danger {
+    color: #c94a4a;
+    border-color: rgba(201, 74, 74, 0.4);
+}
+
+.wj-tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.wj-close-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    padding: 0.3rem 0.5rem;
+    cursor: pointer;
+}
+
+/* Lock Screen */
+.wj-lock-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+.wj-lock-cover {
+    width: 190px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 8px 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.wj-lock-form {
+    width: min(320px, 100%);
+    display: grid;
+    gap: 0.65rem;
+}
+
+.wj-lock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.wj-lock-form h3 {
+    margin: 0;
+}
+
+.wj-lock-form p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.wj-lock-form input,
+.wj-lock-fields input {
+    padding: 0.56rem 0.78rem;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.65);
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.85);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+}
+
+.wj-error {
+    color: #c94a4a;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Drawers */
+.wj-drawer {
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.4);
+    background: rgba(var(--bg-secondary-rgb, 245, 236, 224), 0.7);
+}
+
+.wj-handwriting-drawer p {
+    margin: 0 0 0.55rem;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.wj-handwriting-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.wj-handwriting-controls select,
+.wj-handwriting-controls textarea {
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
+    border-radius: 9px;
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.9);
+    color: var(--text-primary);
+}
+
+.wj-handwriting-controls textarea {
+    min-height: 76px;
+    resize: vertical;
+    font-size: 1.15rem;
+}
+
+.wj-handwriting-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.55rem;
+}
+
+.wj-handwriting-actions label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+}
+
+.wj-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.wj-cover-grid {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.wj-cover-copy-controls,
+.wj-template-grid {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.65rem;
+}
+
+.wj-cover-copy-controls input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-primary);
+}
+
+.wj-template-grid button {
+    flex: 1 1 150px;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.8);
+    color: var(--text-primary);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.wj-template-grid button:hover {
+    background: var(--accent-soft, #f8ddd3);
+}
+
+.wj-cover-thumb {
+    border: 2px solid transparent;
+    background: transparent;
+    padding: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 78px;
+    flex-shrink: 0;
+    display: grid;
+    gap: 0.2rem;
+    text-align: center;
+}
+
+.wj-cover-thumb img {
+    width: 78px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.wj-cover-thumb span {
+    font-size: 0.66rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wj-cover-thumb.active {
+    border-color: var(--accent-dark);
+}
+
+.wj-pack-tabs {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.wj-pack-tab {
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.5);
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 0.2rem 0.58rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.wj-pack-tab.active {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.wj-sticker-tray {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.wj-sticker-choice {
+    border: 1.5px solid;
+    border-radius: 999px;
+    padding: 0.3rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.wj-sticker-choice.img {
+    border: 1px solid rgba(var(--border-color-rgb), 0.5);
+    background: #fff;
+    padding: 0.2rem;
+    border-radius: 10px;
+}
+
+.wj-sticker-choice.img img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.wj-lock-fields {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Static journal stage: cover first, then a real two-page spread. */
+.wj-stage {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+}
+
+.wj-book-spread {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.wj-cover-view {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.wj-cover-card {
+    position: relative;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 210 / 297;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.wj-book-shell.is-cover .wj-stage {
+    overflow: hidden;
+}
+
+.wj-cover-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wj-cover-custom-caption {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.wj-cover-custom-caption h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    margin: 0 0 0.4rem;
+}
+
+.wj-open-book-btn {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    background: rgba(255, 250, 242, 0.94);
+    color: #3d2415;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.wj-page-editor-wrap {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.wj-pages-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.wj-format-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.35);
+    background: rgba(var(--bg-secondary-rgb, 244, 234, 222), 0.6);
+}
+
+.wj-format-bar select {
+    padding: 0.32rem 0.55rem;
+    border-radius: 9px;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.9);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+}
+
+.wj-format-bar input[type='range'] {
+    width: 78px;
+    accent-color: var(--accent-dark);
+}
+
+.wj-ink-row {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.wj-ink-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.wj-ink-dot.active {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--accent-dark);
+}
+
+.wj-sticker-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.wj-sticker-controls button {
+    border: 1px solid rgba(var(--border-color-rgb), 0.6);
+    background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.9);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.wj-sticker-controls button.danger {
+    color: #c94a4a;
+}
+
+/* Open Journal Paper — true A4 ratio (210:297) */
+.wj-paper {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    padding: 1.35rem 1.45rem 1.45rem 2.1rem;
+    background-color: #fdf8ee;
+    color: #2b1e16;
+    box-shadow: inset 14px 0 22px -14px rgba(80, 50, 20, 0.25);
+    border: 0;
+    overflow: hidden;
+}
+
+.wj-paper-preview {
+    padding-left: 1.45rem;
+    padding-right: 2.1rem;
+}
+
+.wj-paper-preview .wj-paper-spine {
+    left: auto;
+    right: 16px;
+}
+
+.wj-page-preview-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wj-page-preview-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    line-height: 32px;
+}
+
+.wj-facing-page-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.55rem;
+}
+
+.wj-facing-page-tools select {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid rgba(165, 132, 96, 0.35);
+    border-radius: 7px;
+    padding: 0.2rem 0.35rem;
+    background: rgba(255, 255, 255, 0.65);
+    font-size: 0.7rem;
+}
+
+.wj-facing-page-tools input[type='color'] {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.wj-blank-facing-page {
+    margin: auto;
+    border: 0;
+    background: transparent;
+    color: rgba(124, 98, 77, 0.62);
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.wj-paper.paper-lined {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(165, 132, 96, 0.24) 32px
+    );
+    background-position: 0 3.7rem;
+}
+
+.wj-paper.paper-dotted {
+    background-image: radial-gradient(rgba(155, 124, 88, 0.34) 1.2px, transparent 1.2px);
+    background-size: 20px 20px;
+}
+
+.wj-paper-spine {
+    position: absolute;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(206, 118, 108, 0.35);
+}
+
+.wj-paper-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(165, 132, 96, 0.28);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.65rem;
+}
+
+.wj-page-title-input {
+    border: 0;
+    background: transparent;
+    font-size: 1.35rem;
+    font-weight: 700;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+}
+
+.wj-page-date {
+    font-size: 0.74rem;
+    color: #7c624d;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.wj-page-textarea {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+    resize: none;
+    outline: none;
+    line-height: 32px;
+}
+
+.wj-paper > .wj-page-textarea,
+.wj-paper > .wj-page-textarea:focus {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+.wj-ink-canvas {
+    position: absolute;
+    z-index: 4;
+    top: 4.5rem;
+    right: 1.45rem;
+    bottom: 1.45rem;
+    left: 2.1rem;
+    width: auto;
+    height: auto;
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.wj-ink-canvas.active {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.wj-paper-preview .wj-ink-canvas {
+    right: 2.1rem;
+    left: 1.45rem;
+}
+
+.wj-placed-sticker {
+    position: absolute;
+    z-index: 5;
+    padding: 0.32rem 0.76rem;
+    border-radius: 999px;
+    border: 1.5px solid;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.wj-placed-sticker.is-image {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wj-placed-sticker.is-image img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.wj-placed-sticker.selected {
+    outline: 2px solid #7c4f35;
+    outline-offset: 4px;
+}
+
+.wj-canva-stem {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    width: 1.5px;
+    height: 18px;
+    background: #7c4f35;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.wj-canva-rotate {
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #7c4f35;
+    background: #fff;
+    color: #7c4f35;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.wj-canva-delete {
+    position: absolute;
+    right: -14px;
+    top: -34px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #c94a4a;
+    background: #fff;
+    color: #c94a4a;
+    font-size: 0.66rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.wj-canva-angle-badge {
+    position: absolute;
+    left: 50%;
+    top: -66px;
+    transform: translateX(-50%);
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    background: #2b1e16;
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.wj-canva-handle {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #7c4f35;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.wj-canva-handle.nw { top: -8px; left: -8px; cursor: nwse-resize; }
+.wj-canva-handle.ne { top: -8px; right: -8px; cursor: nesw-resize; }
+.wj-canva-handle.sw { bottom: -8px; left: -8px; cursor: nesw-resize; }
+.wj-canva-handle.se { bottom: -8px; right: -8px; cursor: nwse-resize; }
+
+.wj-custom-ink {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(124, 79, 53, 0.35);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    color: #7c4f35;
+    background: #fffaf5;
+}
+
+.wj-custom-ink input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.wj-paper-color {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 1px solid rgba(124, 79, 53, 0.3);
+    display: grid;
+    place-items: center;
+    color: #7c4f35;
+    background: #fffaf5;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.wj-paper-color input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.wj-sticker-flip-controls {
+    position: absolute;
+    left: 50%;
+    bottom: -34px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+}
+
+.wj-sticker-flip-controls button {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #7c4f35;
+    color: #7c4f35;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.wj-sticker-style-controls {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 30px);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(124, 79, 53, 0.4);
+}
+
+.wj-sticker-style-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #7c4f35;
+    font-size: 0.62rem;
+}
+
+.wj-sticker-style-controls input {
+    width: 42px;
+    accent-color: #7c4f35;
+}
+
+.wj-sticker-style-controls button {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    color: #7c4f35;
+    background: transparent;
+    cursor: pointer;
+}
+
+.wj-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    border-top: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.45);
+    background: rgba(var(--bg-secondary-rgb, 244, 234, 222), 0.75);
+}
+
+.wj-create-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(22, 18, 15, 0.58);
+}
+
+.wj-create-card {
+    width: min(420px, 100%);
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.65);
+    border-radius: 16px;
+    background: var(--card-bg, #fffaf4);
+    color: var(--text-primary);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+.wj-create-card h3 {
+    margin: 0 0 0.25rem;
+}
+
+.wj-create-card label {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.wj-create-card input {
+    min-height: 42px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.7);
+    border-radius: 9px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.wj-create-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+@media (max-width: 768px) {
+    .wj-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .wj-paper {
+        padding: 1rem 1rem 1rem 1.4rem;
+        min-height: 420px;
+    }
+
+    .wj-book-shell {
+        width: 96vw;
+        height: min(94vh, 700px);
+    }
+    .wj-handwriting-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wj-modal-backdrop.has-open-book {
+    padding: clamp(0.35rem, 1.5vw, 1.25rem);
+    background-color: #dfd1c3;
+    background-image:
+        radial-gradient(rgba(120, 90, 70, 0.075) 0.8px, transparent 0.8px),
+        radial-gradient(circle at 50% 35%, #f1e8dd 0%, #d7c6b7 100%);
+    background-size: 28px 28px, cover;
+    background-position: 0 0, center;
+    backdrop-filter: none;
+}
+
+.wj-book-shell:not(.is-cover) {
+    width: min(1180px, 98vw);
+    height: min(94vh, 900px);
+    max-height: 94vh;
+    gap: 0.45rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    perspective: 2200px;
+}
+
+.wj-book-shell:not(.is-cover) .wj-topbar,
+.wj-book-shell:not(.is-cover) .wj-format-bar,
+.wj-book-shell:not(.is-cover) .wj-footer {
+    flex-shrink: 0;
+    border: 1px solid rgba(126, 91, 65, 0.2);
+    border-radius: 16px;
+    background: rgba(255, 250, 242, 0.88);
+    box-shadow: 0 8px 22px rgba(62, 43, 31, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.wj-book-shell:not(.is-cover) .wj-topbar {
+    padding: 0.65rem 1rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-format-bar {
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-drawer {
+    border: 1px solid rgba(126, 91, 65, 0.2);
+    border-radius: 14px;
+    background: rgba(255, 250, 242, 0.9);
+    box-shadow: 0 8px 20px rgba(62, 43, 31, 0.1);
+}
+
+.wj-book-shell:not(.is-cover) .wj-stage {
+    perspective: 2200px;
+    padding: 0.15rem 0;
+}
+
+.wj-book-shell:not(.is-cover) .wj-page-editor-wrap {
+    min-height: 0;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread {
+    position: relative;
+    gap: 0;
+    padding: 9px 10px 10px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 17px;
+    background: linear-gradient(140deg, #5d4338 0%, #392823 100%);
+    box-shadow:
+        0 28px 58px rgba(48, 32, 24, 0.34),
+        0 10px 22px rgba(48, 32, 24, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    isolation: isolate;
+    transform-style: preserve-3d;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread::before {
+    content: '';
+    position: absolute;
+    z-index: 22;
+    top: 9px;
+    bottom: 10px;
+    left: 50%;
+    width: 52px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(70, 52, 38, 0.055) 25%,
+        rgba(50, 35, 24, 0.17) 48%,
+        rgba(50, 35, 24, 0.2) 50%,
+        rgba(70, 52, 38, 0.06) 76%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread::after {
+    content: '';
+    position: absolute;
+    z-index: 21;
+    inset: 9px 10px 10px;
+    border-radius: 9px;
+    box-shadow:
+        inset 10px 0 12px -10px rgba(77, 57, 40, 0.3),
+        inset -10px 0 12px -10px rgba(77, 57, 40, 0.3);
+    pointer-events: none;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper {
+    z-index: 1;
+    height: 100%;
+    min-height: 0;
+    padding: 1.45rem 2rem 1.2rem;
+    border: 0;
+    border-radius: 0;
+    background-color: #fbf8f1;
+    box-shadow: none;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper:first-child {
+    padding-right: 2.25rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper:last-child {
+    padding-left: 2.25rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-paper-preview .wj-ink-canvas {
+    top: 6rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-paper.paper-lined {
+    background-image:
+        radial-gradient(rgba(120, 95, 70, 0.025) 1px, transparent 1px),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 31px,
+            rgba(165, 132, 96, 0.24) 31px,
+            rgba(165, 132, 96, 0.24) 32px
+        );
+    background-size: 18px 18px, auto;
+    background-position: 0 0, 0 3.7rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-paper.paper-dotted {
+    background-image:
+        radial-gradient(rgba(120, 95, 70, 0.025) 1px, transparent 1px),
+        radial-gradient(rgba(155, 124, 88, 0.34) 1.2px, transparent 1.2px);
+    background-size: 18px 18px, 20px 20px;
+    background-position: 0 0, 4px 10px;
+}
+
+.wj-book-shell:not(.is-cover) .wj-paper-head {
+    border-bottom-color: rgba(110, 90, 70, 0.18);
+    padding-bottom: 0.45rem;
+}
+
+.wj-book-shell:not(.is-cover) .wj-page-title-input {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+}
+
+.wj-book-shell:not(.is-cover) .wj-page-date {
+    color: #897a68;
+}
+
+.wj-book-shell:not(.is-cover) .wj-page-textarea::placeholder {
+    color: #b5aa99;
+    font-style: italic;
+}
+
+.wj-book-shell:not(.is-cover) .wj-facing-page-tools {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(110, 90, 70, 0.12);
+}
+
+.wj-book-shell:not(.is-cover) .wj-facing-page-tools select {
+    border-color: rgba(165, 132, 96, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.62);
+}
+
+.wj-book-shell:not(.is-cover) .wj-footer {
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .wj-book-shell:not(.is-cover) {
+        width: 98vw;
+        height: min(96vh, 900px);
+        max-height: 96vh;
+        gap: 0.3rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-topbar {
+        padding: 0.5rem 0.65rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-format-bar {
+        max-height: 100px;
+        overflow: auto;
+        padding: 0.45rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread {
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread::before {
+        top: 5px;
+        bottom: 5px;
+        width: 24px;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread::after {
+        inset: 5px;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper {
+        padding: 0.8rem 0.65rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper:first-child {
+        padding-right: 1rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-pages-spread > .wj-paper:last-child {
+        padding-left: 1rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-paper-preview .wj-ink-canvas {
+        top: 5.2rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-page-title-input {
+        font-size: 1rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-page-date {
+        font-size: 0.64rem;
+    }
+
+    .wj-book-shell:not(.is-cover) .wj-footer {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.45rem;
+    }
+}

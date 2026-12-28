@@ -1,0 +1,1408 @@
+/* ============================================
+   STUDYLEAF MULTI-THEME PALETTE ENGINE
+   100% Real Painterly PNG Decors (ZERO flat SVGs!)
+   Calibrated 1-to-1 against all 9 StudyLeaf reference mockups
+   (Autumn / cafe-mocha remains the default base in autumnTheme.css)
+   ============================================ */
+
+/* ===== 1. SHARED THEME-VARIABLE WIRING (OVERRIDES AUTUMN DEFAULTS WHEN NON-MOCHA) ===== */
+[data-theme]:not([data-theme="cafe-mocha"]) body {
+    background-color: var(--sl-bg-base) !important;
+    background-image: var(--sl-bg-image) !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+    color: var(--sl-text);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu {
+    background: linear-gradient(
+        180deg,
+        var(--sl-side-top) 0%,
+        var(--sl-side-mid) 52%,
+        var(--sl-side-bottom, var(--sl-side-mid)) 100%
+    ) !important;
+    border-right: 1px solid var(--sl-side-border, rgba(255, 255, 255, 0.2)) !important;
+    color: var(--sl-side-text, #f5effa) !important;
+    box-shadow: var(--sl-side-shadow, 18px 0 42px rgba(6, 8, 22, 0.52)), inset -1px 0 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-sidebar-footer-art {
+    background-image: var(--sl-side-art, none) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-header .side-brand-text,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-sidebar-motto {
+    color: var(--sl-side-title, #ffffff) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-collapse-btn {
+    border-color: var(--sl-side-border, rgba(255, 255, 255, 0.26));
+    color: var(--sl-side-text, #ffffff);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item {
+    color: var(--sl-side-text, #f2eefc) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item i,
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item.logout i {
+    color: var(--sl-side-icon, var(--sl-accent-light)) !important;
+    filter: drop-shadow(0 0 6px var(--sl-side-icon-glow, rgba(255, 255, 255, 0.28)));
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item:hover {
+    background: var(--sl-side-hover, rgba(255, 255, 255, 0.1)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item.active {
+    background: var(--sl-side-active-bg, linear-gradient(90deg, var(--sl-accent), var(--sl-accent-deep))) !important;
+    border: 1px solid var(--sl-side-active-border, var(--sl-side-border, rgba(255, 255, 255, 0.45))) !important;
+    color: #ffffff !important;
+    box-shadow: var(--sl-side-active-shadow, 0 4px 18px var(--sl-accent-shadow)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item.active i {
+    color: #ffffff !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-divider {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--sl-side-border, rgba(255, 255, 255, 0.28)) 24%,
+        var(--sl-side-border, rgba(255, 255, 255, 0.28)) 76%,
+        transparent 100%
+    ) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-divider::after {
+    background: var(--sl-side-icon, var(--sl-accent-light)) !important;
+    box-shadow: 0 0 9px 1px var(--sl-side-icon-glow, var(--sl-accent-shadow)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .side-menu-item.logout {
+    color: var(--sl-side-logout, var(--sl-side-text, #f5effa)) !important;
+    opacity: 0.92;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-sidebar-motto::after {
+    border-top-color: var(--sl-side-swoosh, rgba(255, 255, 255, 0.7));
+}
+
+/* Panoramic Hero Banner */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell.cafe-ambience::before {
+    background:
+        linear-gradient(
+            98deg,
+            var(--sl-hero-scrim-l, rgba(16, 14, 28, 0.36)) 0%,
+            var(--sl-hero-scrim-m, rgba(16, 14, 28, 0.12)) 34%,
+            transparent 58%
+        ),
+        var(--sl-hero-bg) center 45% / cover no-repeat !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .greeting-section .greeting-line #greeting-text {
+    color: var(--sl-hero-title, #ffffff) !important;
+    text-shadow: var(--sl-hero-title-shadow, 0 3px 18px rgba(0, 0, 0, 0.45));
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-greeting-sub {
+    color: var(--sl-hero-sub, #f7f4ff) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .greeting-section .date-line {
+    color: var(--sl-hero-date, rgba(246, 244, 255, 0.88)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-page-pill {
+    color: var(--sl-accent-rim, #ffffff) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-quote {
+    background: var(--sl-quote-bg, rgba(22, 18, 34, 0.5)) !important;
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.2), inset 0 0 0 1px var(--sl-quote-border, rgba(255, 255, 255, 0.24)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-quote cite {
+    color: var(--sl-hero-cite, rgba(242, 238, 255, 0.84)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-quote::after {
+    background-image: var(--sl-quote-decor, none) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-quote-mark {
+    color: var(--sl-accent-light) !important;
+}
+
+/* Soft Blur-Blend Floating Cards (+ Subtle Glass Rim for Dark Themes) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-bento-panel-wrap,
+[data-theme]:not([data-theme="cafe-mocha"]) .notes-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .tt-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .subjects-tracker-band,
+[data-theme]:not([data-theme="cafe-mocha"]) .profile-page-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .setup-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .login-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .register-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .health-layout .shell-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .mental-layout .shell-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .voice-main .shell-card {
+    background: var(--sl-card-bg) !important;
+    border: var(--sl-card-border, 0) !important;
+    box-shadow: var(--sl-card-shadow) !important;
+    color: var(--sl-text);
+}
+
+/* Never double-card nested Notes / Health / Mental / Voice panels inside Bento wrappers */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-workbench-slot .notes-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-bento-panel-wrap .shell-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Bespoke Atmospheric Pomodoro Card & Focal Ring Cards (Real Painterly PNG Layers) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pomodoro-card {
+    background: var(--sl-pomo-bg, var(--sl-focal-bg)) !important;
+    border: var(--sl-card-border, 0) !important;
+    box-shadow: var(--sl-card-shadow) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-watercolor-focal {
+    background: var(--sl-focal-bg) !important;
+    border: var(--sl-card-border, 0) !important;
+    box-shadow: var(--sl-card-shadow) !important;
+}
+
+/* Discover Card & Top Search Pill */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-card {
+    background: var(--sl-discover-bg, var(--sl-card-bg)) !important;
+    border: var(--sl-card-border, 0) !important;
+    box-shadow: var(--sl-card-shadow) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-yt,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-mood {
+    background: var(--sl-media-bg, var(--sl-side-mid)) !important;
+    border-color: var(--sl-media-border, rgba(255, 255, 255, 0.16)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill {
+    background: var(--sl-search-bg) !important;
+    border: var(--sl-search-border, 1px solid rgba(255, 255, 255, 0.48)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .timezone-search input,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .timezone-btn {
+    color: var(--sl-search-text, var(--sl-text)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .timezone-search i,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .timezone-search input::placeholder {
+    color: var(--sl-text-muted) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .timezone-btn {
+    background: var(--sl-search-chip, rgba(255, 255, 255, 0.22)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-top-search-pill .tz-code {
+    background: var(--sl-accent) !important;
+}
+
+/* Mini Floating Study Timer */
+[data-theme]:not([data-theme="cafe-mocha"]) .mini-study-timer {
+    background: var(--sl-card-bg) !important;
+    border-color: var(--sl-accent) !important;
+    color: var(--sl-text) !important;
+}
+
+/* Ribbons (Quick Access & Tab Ribbons) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon.quick-access-strip,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tab-ribbon {
+    background: var(--sl-ribbon-bg) !important;
+    border: var(--sl-card-border, 0) !important;
+    box-shadow: var(--sl-ribbon-shadow, var(--sl-card-shadow)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon .quick-strip-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ribbon-pill {
+    background: var(--sl-ribbon-pill-bg) !important;
+    color: var(--sl-text) !important;
+    border: var(--sl-ribbon-pill-border, 0) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon .quick-strip-card:hover {
+    background: var(--sl-ribbon-pill-hover, var(--sl-ribbon-pill-bg)) !important;
+    border-color: var(--sl-accent) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon .quick-strip-card strong {
+    color: var(--sl-text) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon .quick-strip-card i {
+    background: linear-gradient(135deg, var(--sl-accent), var(--sl-accent-deep)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ribbon-stat {
+    background: var(--sl-ribbon-pill-bg) !important;
+    color: var(--sl-text) !important;
+    border-color: transparent !important;
+}
+
+/* Theme-Specific Real Painterly PNG Corner & Ribbon Decor Artwork */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-leaf-corner-br::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-leaf-dual::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .notes-card::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .tt-card::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .subjects-tracker-band::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .profile-page-card::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .login-card::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .register-card::after {
+    background-image: var(--sl-decor-br, none) !important;
+    right: -2px;
+    bottom: -2px;
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16));
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-calendar-card.autumn-leaf-corner-br::after {
+    width: 58px;
+    height: 58px;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-leaf-dual::before {
+    background-image: var(--sl-decor-tr, none) !important;
+    right: -2px;
+    top: -2px;
+    width: 66px;
+    height: 66px;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon::before,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tab-ribbon::before {
+    background-image: var(--sl-ribbon-l, none) !important;
+    left: 4px;
+    top: 2px;
+    bottom: 2px;
+    width: 76px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-caramel-ribbon::after,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tab-ribbon::after {
+    background-image: var(--sl-ribbon-r, none) !important;
+    right: 4px;
+    top: 2px;
+    bottom: 2px;
+    width: 76px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+}
+
+/* Progress Tracks, Dividers, Calendar Hovers & Vibes Art */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-progress-track,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-track {
+    background: var(--sl-track-bg, var(--sl-pill-bg)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-dash-tasks-col {
+    border-left-color: var(--sl-divider-color, rgba(128, 128, 128, 0.16)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-day:hover,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-month-group button:hover {
+    background: var(--sl-pill-bg) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-art {
+    border: 0 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Unified Accent Buttons, Active Pills, Rings, Progress Bars & Today Badge */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pill-tabs button.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-switch button.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ribbon-pill.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ribbon-pill.primary,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-circle-play,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-send-circle,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-play,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-day.today,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-qa-icon,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-badge,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-chip.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-chip:hover,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pomo-settings-btn:hover,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pomo-settings-btn.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-preset-chip.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-round-check.checked,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-step-badge,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-exam-pill,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-exam-add,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-ribbon .day-type-btn.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-ribbon .schedule-view-btn.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .tt-toggle-expand-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .tt-tool-pill.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .tt-icon-chip.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .tt-quiet-check.checked,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .rain-toggle.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .sound-toggle.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .visuals-toggle.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .theme-effect-toggle.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .snow-toggle.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .ai-brief-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .health-btn.primary,
+[data-theme]:not([data-theme="cafe-mocha"]) .mental-btn.primary,
+[data-theme]:not([data-theme="cafe-mocha"]) .save-schedule-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .vc-btn.primary,
+[data-theme]:not([data-theme="cafe-mocha"]) .profile-btn.primary,
+[data-theme]:not([data-theme="cafe-mocha"]) .links-save-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .generate-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .login-tab.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .register-tab.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .auth-submit-btn,
+[data-theme]:not([data-theme="cafe-mocha"]) .register-submit-btn {
+    background: linear-gradient(135deg, var(--sl-accent), var(--sl-accent-deep)) !important;
+    border-color: var(--sl-accent-deep) !important;
+    color: var(--sl-btn-text, #ffffff) !important;
+    box-shadow: 0 6px 16px var(--sl-accent-shadow) !important;
+}
+
+/* Active 3D Mood Tile + Glossy Breathing Pill (Image 3 style in every theme's accent) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mood-tile.active {
+    background: linear-gradient(180deg, var(--sl-accent) 0%, var(--sl-accent-deep) 100%) !important;
+    border: 2px solid var(--sl-accent-rim, var(--sl-accent-light)) !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 0 0 2px var(--sl-accent-halo, var(--sl-accent-shadow)),
+        0 8px 18px var(--sl-accent-shadow) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-breathe-cta {
+    background: linear-gradient(180deg, var(--sl-accent) 0%, var(--sl-accent-deep) 100%) !important;
+    border-color: var(--sl-accent-rim, rgba(255, 255, 255, 0.32)) !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+        0 8px 18px var(--sl-accent-shadow) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-progress-fill,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-fill,
+[data-theme]:not([data-theme="cafe-mocha"]) .load-meter-fill {
+    background: var(--sl-progress-grad, linear-gradient(90deg, var(--sl-accent-deep), var(--sl-accent-light))) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-bar,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-bar.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-bar.today {
+    background: linear-gradient(180deg, var(--sl-accent-light), var(--sl-accent-deep)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-bolt-icon,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-icon,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mq-mark,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-now-pill small,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-fav.active {
+    color: var(--sl-accent) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-round-check {
+    border-color: var(--sl-accent) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-avatar-lg {
+    border-color: var(--sl-accent) !important;
+}
+
+/* Text Tokens Across All Non-Autumn Themes */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-card-title,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ring-time,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-ring-center strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-check-text,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-month-group,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-day,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-dash-subhead h3,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-progress-pct,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-streak-badge strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-up-title,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-head h3,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-title,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mood-quote,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-exam-dot-title,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-qa-tile,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-now-pill strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tip-mini strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-id-meta strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-compose-bar input,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-sprint-copy strong,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-sprint-head {
+    color: var(--sl-text) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-ring-label,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-ring-center span,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-wd,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-dash-meta,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-streak-badge small,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-up-when,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-head p,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-status,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-empty-soft,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hydration-head,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-now-pill span,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tip-mini p,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-id-meta span,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-seasonal-line,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-sprint-copy small {
+    color: var(--sl-text-muted) !important;
+}
+
+/* Inner Translucent Surfaces */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-checklist-box,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hydration-box,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-next-exam-strip,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-now-pill,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tip-mini,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-identity-strip,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-bento .profile-panel,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-compose-bar,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pomo-drawer,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-qa-tile,
+[data-theme]:not([data-theme="cafe-mocha"]) .smart-stat,
+[data-theme]:not([data-theme="cafe-mocha"]) .subject-tracker-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .meal-result-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .meal-log-row,
+[data-theme]:not([data-theme="cafe-mocha"]) .treadmill-metric,
+[data-theme]:not([data-theme="cafe-mocha"]) .treadmill-log-row,
+[data-theme]:not([data-theme="cafe-mocha"]) .checkin-row,
+[data-theme]:not([data-theme="cafe-mocha"]) .mental-eval-tile,
+[data-theme]:not([data-theme="cafe-mocha"]) .vc-coach-card,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .timetable-container,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-tt-bento .tt-studio-toolbar {
+    background: var(--sl-inner-bg) !important;
+    box-shadow: var(--sl-inner-shadow) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pill-tabs button:not(.active),
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-switch,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-pomo-settings-btn:not(.active),
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-text-action,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-today-pill,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-quick-presets button,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-chip:not(.active),
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mini-btn:not(.danger),
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-preset-chip:not(.active) {
+    background: var(--sl-pill-bg) !important;
+    color: var(--sl-text) !important;
+    border-color: transparent !important;
+}
+
+/* Crisp visible circular secondary button (Timer Reset / Hydration Minus) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-circle-reset {
+    background: var(--sl-tile-bg) !important;
+    color: var(--sl-text) !important;
+    border: 1px solid var(--sl-tile-border, rgba(255, 255, 255, 0.7)) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-mood-tile:not(.active) {
+    background: var(--sl-tile-bg) !important;
+    border-color: var(--sl-tile-border, transparent) !important;
+    color: var(--sl-text) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-vibes-ctrl,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-cal-month-group button {
+    color: var(--sl-text) !important;
+}
+
+/* Circular Theme Toggle & Snow Toggle Icons in Top-Right Hero */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .theme-effect-toggle,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-hero-shell .snow-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center;
+    background: rgba(24, 20, 36, 0.56) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    font-size: 0.82rem;
+}
+
+/* Profile Theme Picker Buttons (Readable Active Contrast on ALL Light & Dark Themes) */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-bento .profile-theme-btn {
+    background: var(--sl-inner-bg) !important;
+    color: var(--sl-text) !important;
+    border-color: var(--sl-divider-color, rgba(128, 128, 128, 0.24)) !important;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-profile-bento .profile-theme-btn.active {
+    background: linear-gradient(135deg, var(--sl-accent), var(--sl-accent-deep)) !important;
+    color: #ffffff !important;
+    border-color: var(--sl-accent-light, var(--sl-accent)) !important;
+    box-shadow: 0 0 0 3px var(--sl-accent-shadow) !important;
+    outline: none !important;
+}
+
+/* ===== 2. SHARED DARK-GLASS READABILITY POLISH (SPACE, NIGHT, STORM, CLASSIC DARK) ===== */
+[data-theme="cafe-rose"],
+[data-theme="cafe-night"],
+[data-theme="thunder-morning"],
+[data-theme="classic-dark"] {
+    --sl-inner-shadow: 0 4px 18px rgba(0, 0, 0, 0.28), inset 0 0 12px rgba(255, 255, 255, 0.05);
+    --sl-divider-color: rgba(255, 255, 255, 0.12);
+    --sl-track-bg: rgba(255, 255, 255, 0.13);
+}
+
+[data-theme="cafe-rose"] .autumn-mini-switch button:not(.active),
+[data-theme="cafe-night"] .autumn-mini-switch button:not(.active),
+[data-theme="thunder-morning"] .autumn-mini-switch button:not(.active),
+[data-theme="classic-dark"] .autumn-mini-switch button:not(.active) {
+    color: var(--sl-text-muted) !important;
+}
+
+[data-theme="cafe-rose"] .autumn-compose-bar input::placeholder,
+[data-theme="cafe-night"] .autumn-compose-bar input::placeholder,
+[data-theme="thunder-morning"] .autumn-compose-bar input::placeholder,
+[data-theme="classic-dark"] .autumn-compose-bar input::placeholder {
+    color: var(--sl-text-muted) !important;
+}
+
+[data-theme="cafe-rose"] .autumn-cup-dot:not(.filled),
+[data-theme="cafe-night"] .autumn-cup-dot:not(.filled),
+[data-theme="thunder-morning"] .autumn-cup-dot:not(.filled),
+[data-theme="classic-dark"] .autumn-cup-dot:not(.filled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--sl-text-muted);
+}
+
+[data-theme="cafe-rose"] .autumn-profile-bento .profile-theme-btn:not(.active),
+[data-theme="cafe-night"] .autumn-profile-bento .profile-theme-btn:not(.active),
+[data-theme="thunder-morning"] .autumn-profile-bento .profile-theme-btn:not(.active),
+[data-theme="classic-dark"] .autumn-profile-bento .profile-theme-btn:not(.active) {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--sl-text) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="cafe-rose"] .autumn-tt-bento .timetable th,
+[data-theme="cafe-night"] .autumn-tt-bento .timetable th,
+[data-theme="thunder-morning"] .autumn-tt-bento .timetable th,
+[data-theme="classic-dark"] .autumn-tt-bento .timetable th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--sl-text) !important;
+}
+
+[data-theme="cafe-rose"] .autumn-tt-bento .tt-plain-textarea,
+[data-theme="cafe-night"] .autumn-tt-bento .tt-plain-textarea,
+[data-theme="thunder-morning"] .autumn-tt-bento .tt-plain-textarea,
+[data-theme="classic-dark"] .autumn-tt-bento .tt-plain-textarea {
+    color: var(--sl-text) !important;
+}
+
+/* ============================================
+   3. BESPOKE THEME DEFINITIONS (REAL PAINTERLY PNG DECORS)
+   ============================================ */
+
+/* ----- ROSE (cafe-lavender) — Reference Mockup 1 ----- */
+[data-theme="cafe-lavender"] {
+    --sl-bg-base: #c58891;
+    --sl-bg-image:
+        radial-gradient(circle at 18% 84%, rgba(255, 198, 212, 0.44), transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(246, 174, 192, 0.36), transparent 44%),
+        linear-gradient(165deg, #d1969f 0%, #c1808b 52%, #ad6976 100%);
+    --sl-side-top: #4d1028;
+    --sl-side-mid: #320818;
+    --sl-side-bottom: #581430;
+    --sl-side-border: rgba(246, 128, 174, 0.4);
+    --sl-side-art: url('/media/themes/rose-sidebar-v2.jpg');
+    --sl-side-text: #fff0f5;
+    --sl-side-icon: #ff98c0;
+    --sl-side-icon-glow: rgba(255, 132, 180, 0.6);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(226, 78, 134, 0.56), rgba(168, 42, 94, 0.28));
+    --sl-side-active-border: rgba(255, 152, 194, 0.64);
+    --sl-side-active-shadow: 0 4px 18px rgba(214, 62, 120, 0.3), inset 0 1px 0 rgba(255, 210, 228, 0.22);
+    --sl-side-swoosh: rgba(255, 212, 228, 0.78);
+    --sl-hero-bg: url('/media/themes/rose-hero.jpg');
+    --sl-hero-scrim-l: rgba(96, 36, 52, 0.28);
+    --sl-hero-scrim-m: rgba(96, 36, 52, 0.08);
+    --sl-hero-sub: #fff2f6;
+    --sl-hero-date: rgba(255, 240, 245, 0.9);
+    --sl-quote-bg: rgba(114, 48, 66, 0.42);
+    --sl-quote-border: rgba(255, 224, 232, 0.44);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(255, 241, 244, 0.92) 0%, rgba(249, 218, 226, 0.88) 100%);
+    --sl-card-shadow: 0 0 32px 6px rgba(108, 42, 58, 0.26), 0 0 18px 2px rgba(255, 216, 226, 0.28), inset 0 0 26px 4px rgba(255, 250, 252, 0.54);
+    --sl-focal-bg:
+        radial-gradient(circle at 18% 82%, rgba(236, 126, 154, 0.28), transparent 46%),
+        linear-gradient(180deg, rgba(255, 242, 245, 0.94) 0%, rgba(248, 212, 223, 0.92) 100%);
+    /* Real painterly watercolor roses extracted straight from Rose mockup */
+    --sl-pomo-bg:
+        url('/media/themes/decors/rose-pomo-bl.png') left bottom / 108px auto no-repeat,
+        radial-gradient(circle at 50% 48%, rgba(255, 248, 250, 0.94) 0%, rgba(252, 224, 232, 0.92) 58%, rgba(246, 202, 214, 0.92) 100%);
+    --sl-ring-fill: rgba(255, 246, 248, 0.62);
+    --sl-ring-track: rgba(232, 168, 184, 0.45);
+    --sl-discover-bg: rgba(254, 234, 239, 0.88);
+    --sl-media-bg: #5e2733;
+    --sl-search-bg: rgba(255, 243, 246, 0.88);
+    --sl-search-chip: rgba(236, 178, 194, 0.4);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(232, 172, 186, 0.88), rgba(249, 216, 224, 0.92) 24%, rgba(254, 232, 238, 0.94) 50%, rgba(249, 216, 224, 0.92) 76%, rgba(232, 172, 186, 0.88));
+    --sl-ribbon-pill-bg: rgba(255, 248, 250, 0.95);
+    --sl-inner-bg: rgba(255, 249, 251, 0.82);
+    --sl-inner-shadow: 0 4px 16px rgba(126, 48, 68, 0.07), inset 0 0 14px rgba(255, 255, 255, 0.56);
+    --sl-pill-bg: rgba(238, 188, 202, 0.42);
+    --sl-track-bg: rgba(236, 182, 196, 0.44);
+    --sl-divider-color: rgba(196, 128, 146, 0.22);
+    --sl-tile-bg: linear-gradient(180deg, #fffefe 0%, #fff0f4 100%);
+    --sl-tile-border: rgba(255, 255, 255, 0.94);
+    --sl-accent: #d6486b;
+    --sl-accent-deep: #b02e50;
+    --sl-accent-light: #f28ba6;
+    --sl-accent-rim: #ffc4d4;
+    --sl-accent-shadow: rgba(176, 46, 80, 0.34);
+    --sl-text: #4c222e;
+    --sl-text-muted: #845564;
+    --sl-ribbon-l: url('/media/themes/decors/rose-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/rose-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/rose-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- SPACE (cafe-rose) — Redesigned StudyOrbit Observatory (Cyan + Deep Cosmic Navy) ----- */
+[data-theme="cafe-rose"] {
+    --sl-bg-base: #0c1424;
+    --sl-bg-image:
+        radial-gradient(circle at 18% 84%, rgba(74, 152, 232, 0.22), transparent 46%),
+        radial-gradient(circle at 82% 24%, rgba(114, 96, 204, 0.18), transparent 44%),
+        radial-gradient(circle at 52% 52%, rgba(52, 108, 178, 0.14), transparent 52%),
+        linear-gradient(165deg, #101b30 0%, #0b1322 54%, #080e1a 100%);
+    --sl-side-top: #07152e;
+    --sl-side-mid: #040d20;
+    --sl-side-bottom: #081b3d;
+    --sl-side-border: rgba(76, 178, 255, 0.34);
+    --sl-side-art: url('/media/themes/space-sidebar-v2.jpg');
+    --sl-side-text: #e8f4ff;
+    --sl-side-icon: #4dc2ff;
+    --sl-side-icon-glow: rgba(72, 188, 255, 0.65);
+    /* Image 2 exact Space sidebar neon sky-blue capsule */
+    --sl-side-active-bg: linear-gradient(90deg, rgba(26, 86, 156, 0.56), rgba(18, 56, 114, 0.42));
+    --sl-side-active-border: rgba(82, 194, 255, 0.88);
+    --sl-side-active-shadow: 0 0 18px rgba(58, 178, 255, 0.44), inset 0 0 14px rgba(72, 188, 255, 0.2);
+    --sl-side-swoosh: rgba(196, 234, 255, 0.78);
+    --sl-hero-bg: url('/media/themes/space-hero.jpg');
+    --sl-hero-scrim-l: rgba(12, 22, 42, 0.42);
+    --sl-hero-scrim-m: rgba(12, 22, 42, 0.1);
+    --sl-hero-title: #c8f1ff;
+    --sl-hero-title-shadow: 0 2px 20px rgba(96, 218, 255, 0.42);
+    --sl-hero-sub: #e2f2fc;
+    --sl-hero-date: rgba(196, 224, 246, 0.86);
+    --sl-quote-bg: rgba(18, 30, 52, 0.56);
+    --sl-quote-border: rgba(124, 186, 232, 0.36);
+    --sl-quote-decor: url('/media/themes/decors/space-decor-br.png');
+    /* Sleek dark cosmic observatory glass cards with cool steel-blue rim */
+    --sl-card-bg: linear-gradient(180deg, rgba(24, 38, 62, 0.88) 0%, rgba(16, 27, 46, 0.92) 100%);
+    --sl-card-border: 1px solid rgba(116, 178, 226, 0.28);
+    --sl-card-shadow: 0 14px 32px rgba(4, 10, 22, 0.62), 0 0 20px rgba(84, 184, 245, 0.1), inset 0 0 22px rgba(132, 198, 246, 0.06);
+    --sl-focal-bg:
+        radial-gradient(circle at 50% 42%, rgba(92, 198, 255, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(22, 36, 62, 0.92) 0%, rgba(14, 24, 44, 0.95) 100%);
+    /* Real painterly Saturn top-left + rocket bottom-right extracted from StudyOrbit Pomodoro */
+    --sl-pomo-bg:
+        url('/media/themes/decors/space-pomo-tl.png') 6px 52px / 70px auto no-repeat,
+        url('/media/themes/decors/space-decor-br.png') right 6px bottom 6px / 68px auto no-repeat,
+        radial-gradient(circle at 50% 46%, rgba(88, 200, 255, 0.16) 0%, rgba(44, 82, 152, 0.14) 52%, transparent 74%),
+        linear-gradient(180deg, rgba(22, 36, 62, 0.92) 0%, rgba(14, 24, 44, 0.95) 100%);
+    --sl-ring-fill: rgba(14, 24, 44, 0.72);
+    --sl-ring-track: rgba(116, 188, 236, 0.28);
+    --sl-discover-bg: rgba(20, 34, 56, 0.86);
+    --sl-media-bg: #0c1424;
+    --sl-search-bg: rgba(24, 38, 62, 0.84);
+    --sl-search-border: 1px solid rgba(116, 182, 232, 0.34);
+    --sl-search-text: #ebf6ff;
+    --sl-search-chip: rgba(88, 178, 236, 0.22);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(20, 34, 58, 0.88), rgba(28, 46, 76, 0.9) 50%, rgba(20, 34, 58, 0.88));
+    --sl-ribbon-pill-bg: rgba(20, 34, 58, 0.84);
+    --sl-ribbon-pill-border: 1px solid rgba(116, 182, 232, 0.22);
+    --sl-inner-bg: rgba(14, 24, 44, 0.68);
+    --sl-pill-bg: rgba(94, 172, 232, 0.18);
+    --sl-tile-bg: rgba(22, 36, 60, 0.86);
+    --sl-tile-border: rgba(116, 182, 232, 0.22);
+    --sl-accent: #5ecaf5;
+    --sl-accent-deep: #3d7fd9;
+    --sl-accent-light: #8cf0ff;
+    --sl-accent-rim: #c4f4ff;
+    --sl-accent-shadow: rgba(74, 188, 245, 0.44);
+    --sl-progress-grad: linear-gradient(90deg, #6b76ee 0%, #58b4f4 55%, #82f4ff 100%);
+    --sl-text: #eef7ff;
+    --sl-text-muted: #9eb9d6;
+    --sl-ribbon-l: url('/media/themes/decors/space-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/space-ribbon-r.png');
+    --sl-decor-br: none;
+    --sl-decor-tr: none;
+}
+
+/* StudyOrbit Space frosted cyan-outlined active tab pills ("Notes", "Study Dashboard") */
+[data-theme][data-theme="cafe-rose"] .autumn-pill-tabs button.active {
+    background: linear-gradient(135deg, rgba(46, 118, 168, 0.62), rgba(34, 84, 138, 0.5)) !important;
+    border: 1px solid rgba(116, 224, 255, 0.68) !important;
+    box-shadow: 0 0 14px rgba(88, 206, 255, 0.26) !important;
+}
+
+[data-theme][data-theme="cafe-rose"] .autumn-hero-quote::after {
+    width: 38px;
+    height: 38px;
+    right: 6px;
+    bottom: 4px;
+}
+
+/* Space (Image 2) Bespoke Neon-Blue Sidebar Details */
+[data-theme][data-theme="cafe-rose"] .side-menu-header .side-brand-accent {
+    color: #5ebdff;
+    text-shadow: 0 0 12px rgba(78, 184, 255, 0.55);
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu-collapse-btn {
+    border-radius: 9px;
+    border-color: rgba(86, 176, 255, 0.48);
+    background: rgba(16, 40, 82, 0.68);
+    color: #a8dcff;
+    box-shadow: 0 0 10px rgba(56, 162, 255, 0.22);
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu-nav {
+    gap: 0.28rem;
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu-item:not(.active) {
+    background: rgba(16, 36, 74, 0.52) !important;
+    border-color: rgba(74, 140, 224, 0.14) !important;
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu-item:not(.active):hover {
+    background: rgba(24, 54, 108, 0.68) !important;
+    border-color: rgba(86, 182, 255, 0.38) !important;
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu-item.active::after {
+    content: '';
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 16px;
+    border-radius: 999px;
+    background: #6cd2ff;
+    box-shadow: 0 0 8px #54c4ff;
+}
+
+[data-theme][data-theme="cafe-rose"] .side-menu.collapsed .side-menu-item.active::after {
+    display: none;
+}
+
+/* ----- NIGHT (cafe-night) — Midnight Slate-Blue & Warm Cream ----- */
+[data-theme="cafe-night"] {
+    --sl-bg-base: #192636;
+    --sl-bg-image:
+        radial-gradient(circle at 20% 24%, rgba(96, 132, 171, 0.22), transparent 44%),
+        radial-gradient(circle at 84% 78%, rgba(68, 100, 136, 0.2), transparent 44%),
+        linear-gradient(165deg, #213144 0%, #192636 55%, #121c29 100%);
+    --sl-side-top: #1a2839;
+    --sl-side-mid: #121d2b;
+    --sl-side-bottom: #1e2f44;
+    --sl-side-border: rgba(116, 152, 188, 0.38);
+    --sl-side-art: url('/media/themes/night-sidebar-v2.jpg');
+    --sl-side-text: #f3efe6;
+    --sl-side-icon: #9ab9d8;
+    --sl-side-icon-glow: rgba(118, 160, 204, 0.56);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(96, 132, 171, 0.58), rgba(56, 83, 112, 0.34));
+    --sl-side-active-border: rgba(158, 188, 218, 0.62);
+    --sl-side-active-shadow: 0 4px 18px rgba(48, 76, 108, 0.36), inset 0 1px 0 rgba(226, 213, 190, 0.2);
+    --sl-side-swoosh: rgba(226, 213, 190, 0.72);
+    --sl-hero-bg: url('/media/themes/night-hero.jpg');
+    --sl-hero-scrim-l: rgba(18, 28, 42, 0.38);
+    --sl-hero-scrim-m: rgba(18, 28, 42, 0.12);
+    --sl-quote-bg: rgba(28, 42, 58, 0.6);
+    --sl-quote-border: rgba(140, 172, 204, 0.3);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(36, 53, 72, 0.9) 0%, rgba(28, 42, 58, 0.92) 100%);
+    --sl-card-border: 1px solid rgba(116, 152, 188, 0.28);
+    --sl-card-shadow: 0 12px 30px rgba(8, 14, 22, 0.48), inset 0 0 22px rgba(146, 180, 214, 0.06);
+    --sl-focal-bg:
+        radial-gradient(circle at 50% 28%, rgba(108, 146, 186, 0.24), transparent 50%),
+        linear-gradient(180deg, rgba(36, 53, 72, 0.94) 0%, rgba(24, 37, 52, 0.96) 100%);
+    --sl-pomo-bg:
+        url('/media/themes/decors/night-decor-br.png') right 4px bottom 4px / 68px auto no-repeat,
+        radial-gradient(circle at 50% 42%, rgba(108, 146, 186, 0.24), transparent 52%),
+        linear-gradient(180deg, rgba(36, 53, 72, 0.94) 0%, rgba(24, 37, 52, 0.96) 100%);
+    --sl-ring-fill: rgba(22, 34, 48, 0.7);
+    --sl-ring-track: rgba(140, 172, 204, 0.28);
+    --sl-discover-bg: rgba(34, 50, 68, 0.88);
+    --sl-media-bg: #162230;
+    --sl-search-bg: rgba(40, 58, 78, 0.86);
+    --sl-search-border: 1px solid rgba(132, 166, 200, 0.3);
+    --sl-search-text: #f5f0e6;
+    --sl-search-chip: rgba(96, 132, 171, 0.28);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(32, 47, 65, 0.88), rgba(48, 70, 94, 0.9) 50%, rgba(32, 47, 65, 0.88));
+    --sl-ribbon-pill-bg: rgba(36, 53, 72, 0.9);
+    --sl-ribbon-pill-border: 1px solid rgba(124, 158, 192, 0.24);
+    --sl-inner-bg: rgba(44, 66, 89, 0.78);
+    --sl-pill-bg: rgba(96, 132, 171, 0.26);
+    --sl-tile-bg: rgba(44, 66, 89, 0.84);
+    --sl-tile-border: rgba(124, 158, 192, 0.26);
+    --sl-accent: #6084ab;
+    --sl-accent-deep: #385370;
+    --sl-accent-light: #a6c4e2;
+    --sl-accent-rim: #e2d5be;
+    --sl-accent-shadow: rgba(74, 108, 144, 0.42);
+    --sl-text: #f5f0e6;
+    --sl-text-muted: #c9d4e0;
+    --sl-ribbon-l: url('/media/themes/decors/night-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/night-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/night-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- STORM (thunder-morning) — Reference Mockup 4 ----- */
+[data-theme="thunder-morning"] {
+    --sl-bg-base: #182732;
+    --sl-bg-image:
+        radial-gradient(circle at 76% 24%, rgba(102, 172, 212, 0.22), transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(74, 130, 166, 0.24), transparent 44%),
+        linear-gradient(165deg, #1f3240 0%, #172632 55%, #111c25 100%);
+    --sl-side-top: #162a36;
+    --sl-side-mid: #101f29;
+    --sl-side-bottom: #142834;
+    --sl-side-border: rgba(118, 190, 228, 0.36);
+    --sl-side-art: url('/media/themes/storm-sidebar.jpg');
+    --sl-side-text: #e4f2fa;
+    --sl-side-icon: #88c8ec;
+    --sl-side-icon-glow: rgba(106, 188, 232, 0.56);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(72, 134, 168, 0.54), rgba(44, 92, 122, 0.28));
+    --sl-side-active-border: rgba(134, 204, 242, 0.6);
+    --sl-side-active-shadow: 0 4px 18px rgba(56, 124, 162, 0.32), inset 0 1px 0 rgba(202, 234, 252, 0.2);
+    --sl-hero-bg: url('/media/themes/storm-hero.jpg');
+    --sl-hero-scrim-l: rgba(14, 24, 34, 0.42);
+    --sl-hero-scrim-m: rgba(14, 24, 34, 0.14);
+    --sl-quote-bg: rgba(20, 34, 46, 0.56);
+    --sl-quote-border: rgba(154, 198, 224, 0.28);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(32, 50, 64, 0.85) 0%, rgba(23, 38, 50, 0.88) 100%);
+    --sl-card-border: 1px solid rgba(154, 198, 224, 0.22);
+    --sl-card-shadow: 0 12px 30px rgba(8, 14, 20, 0.52), inset 0 0 22px rgba(176, 214, 240, 0.06);
+    --sl-focal-bg:
+        radial-gradient(circle at 82% 20%, rgba(122, 196, 240, 0.24), transparent 40%),
+        linear-gradient(180deg, rgba(28, 46, 60, 0.92) 0%, rgba(18, 32, 44, 0.94) 100%);
+    /* Real crackling lightning & rain foliage extracted from Storm mockup */
+    --sl-pomo-bg:
+        url('/media/themes/decors/storm-pomo-tr.png') right 4px top 42px / 66px auto no-repeat,
+        url('/media/themes/decors/storm-decor-br.png') right bottom / 74px auto no-repeat,
+        radial-gradient(circle at 82% 24%, rgba(130, 202, 244, 0.24), transparent 44%),
+        linear-gradient(180deg, rgba(28, 46, 60, 0.92) 0%, rgba(18, 32, 44, 0.94) 100%);
+    --sl-ring-fill: rgba(18, 30, 42, 0.66);
+    --sl-ring-track: rgba(154, 204, 234, 0.28);
+    --sl-discover-bg: rgba(28, 46, 60, 0.84);
+    --sl-media-bg: #13202a;
+    --sl-search-bg: rgba(34, 54, 70, 0.84);
+    --sl-search-border: 1px solid rgba(154, 198, 224, 0.28);
+    --sl-search-text: #eaf4fb;
+    --sl-search-chip: rgba(96, 164, 206, 0.24);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(28, 46, 60, 0.86), rgba(48, 76, 98, 0.88) 50%, rgba(28, 46, 60, 0.86));
+    --sl-ribbon-pill-bg: rgba(24, 40, 52, 0.88);
+    --sl-ribbon-pill-border: 1px solid rgba(154, 198, 224, 0.18);
+    --sl-inner-bg: rgba(18, 30, 40, 0.68);
+    --sl-pill-bg: rgba(96, 162, 204, 0.22);
+    --sl-tile-bg: rgba(26, 44, 58, 0.82);
+    --sl-tile-border: rgba(146, 198, 232, 0.2);
+    --sl-accent: #62a8d1;
+    --sl-accent-deep: #3678a0;
+    --sl-accent-light: #9cd6f7;
+    --sl-accent-rim: #d2edfc;
+    --sl-accent-shadow: rgba(74, 148, 194, 0.42);
+    --sl-text: #edf5fb;
+    --sl-text-muted: #a6c0d4;
+    --sl-ribbon-l: url('/media/themes/decors/storm-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/storm-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/storm-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- MONSOON (cafe-matcha) — Reference Mockup 5 ----- */
+[data-theme="cafe-matcha"] {
+    --sl-bg-base: #5b7c87;
+    --sl-bg-image:
+        radial-gradient(circle at 18% 82%, rgba(164, 202, 212, 0.36), transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(146, 186, 198, 0.32), transparent 44%),
+        linear-gradient(165deg, #688994 0%, #567782 54%, #446470 100%);
+    --sl-side-top: #0c3544;
+    --sl-side-mid: #07222d;
+    --sl-side-bottom: #0d3c4c;
+    --sl-side-border: rgba(92, 214, 234, 0.4);
+    --sl-side-art: url('/media/themes/monsoon-sidebar-v2.jpg');
+    --sl-side-text: #e8f8fb;
+    --sl-side-icon: #7ce6f7;
+    --sl-side-icon-glow: rgba(88, 218, 238, 0.62);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(54, 192, 212, 0.54), rgba(26, 126, 148, 0.28));
+    --sl-side-active-border: rgba(116, 236, 248, 0.66);
+    --sl-side-active-shadow: 0 4px 18px rgba(42, 174, 198, 0.32), inset 0 1px 0 rgba(202, 248, 255, 0.24);
+    --sl-side-swoosh: rgba(196, 244, 252, 0.76);
+    --sl-hero-bg: url('/media/themes/monsoon-hero.jpg');
+    --sl-hero-scrim-l: rgba(40, 64, 74, 0.34);
+    --sl-hero-scrim-m: rgba(40, 64, 74, 0.08);
+    --sl-hero-sub: #eef8fa;
+    --sl-hero-date: rgba(236, 248, 250, 0.9);
+    --sl-quote-bg: rgba(46, 72, 82, 0.44);
+    --sl-quote-border: rgba(212, 234, 240, 0.4);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(232, 242, 244, 0.93) 0%, rgba(214, 229, 233, 0.88) 100%);
+    --sl-card-shadow: 0 0 32px 6px rgba(34, 56, 66, 0.28), 0 0 18px 2px rgba(212, 234, 240, 0.24), inset 0 0 26px 4px rgba(248, 252, 254, 0.5);
+    --sl-focal-bg:
+        radial-gradient(circle at 20% 25%, rgba(146, 186, 200, 0.32), transparent 46%),
+        linear-gradient(180deg, rgba(196, 218, 226, 0.94) 0%, rgba(154, 188, 200, 0.92) 100%);
+    /* Real painted rain umbrellas extracted straight from Monsoon Pomodoro */
+    --sl-pomo-bg:
+        url('/media/themes/decors/monsoon-pomo-bl.png') 6px bottom / 66px auto no-repeat,
+        url('/media/themes/decors/monsoon-pomo-tr.png') right 6px top 58px / 64px auto no-repeat,
+        linear-gradient(180deg, rgba(192, 216, 224, 0.94) 0%, rgba(148, 184, 198, 0.92) 100%);
+    --sl-ring-fill: rgba(232, 244, 248, 0.56);
+    --sl-ring-track: rgba(96, 138, 154, 0.34);
+    --sl-discover-bg: rgba(224, 236, 240, 0.88);
+    --sl-media-bg: #27434f;
+    --sl-search-bg: rgba(236, 245, 247, 0.86);
+    --sl-search-chip: rgba(144, 180, 192, 0.36);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(164, 192, 200, 0.88), rgba(196, 216, 222, 0.92) 24%, rgba(214, 228, 232, 0.94) 50%, rgba(196, 216, 222, 0.92) 76%, rgba(164, 192, 200, 0.88));
+    --sl-ribbon-pill-bg: rgba(242, 249, 250, 0.94);
+    --sl-inner-bg: rgba(244, 250, 252, 0.82);
+    --sl-inner-shadow: 0 4px 16px rgba(42, 74, 84, 0.07), inset 0 0 14px rgba(255, 255, 255, 0.52);
+    --sl-pill-bg: rgba(154, 188, 198, 0.4);
+    --sl-track-bg: rgba(154, 188, 198, 0.42);
+    --sl-divider-color: rgba(114, 152, 164, 0.22);
+    --sl-tile-bg: linear-gradient(180deg, #fafdfe 0%, #e9f3f6 100%);
+    --sl-tile-border: rgba(255, 255, 255, 0.92);
+    --sl-accent: #4d788b;
+    --sl-accent-deep: #345b6d;
+    --sl-accent-light: #82b0c4;
+    --sl-accent-rim: #c6e4f0;
+    --sl-accent-shadow: rgba(52, 91, 109, 0.34);
+    --sl-text: #1f3b47;
+    --sl-text-muted: #52707c;
+    --sl-ribbon-l: url('/media/themes/decors/monsoon-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/monsoon-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/monsoon-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- EVENING (evening) — Reference Mockup 6 ----- */
+[data-theme="evening"] {
+    --sl-bg-base: #a36a66;
+    --sl-bg-image:
+        radial-gradient(circle at 22% 84%, rgba(244, 174, 146, 0.4), transparent 46%),
+        radial-gradient(circle at 84% 24%, rgba(226, 146, 148, 0.34), transparent 44%),
+        linear-gradient(165deg, #b0746c 0%, #985e5f 54%, #804a54 100%);
+    --sl-side-top: #743043;
+    --sl-side-mid: #5a2232;
+    --sl-side-bottom: #83384c;
+    --sl-side-border: rgba(226, 152, 168, 0.44);
+    --sl-side-art: url('/media/themes/evening-sidebar-v2.jpg');
+    --sl-side-text: #fdf2f4;
+    --sl-side-icon: #f2bcc8;
+    --sl-side-icon-glow: rgba(224, 128, 148, 0.46);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(164, 70, 92, 0.72), rgba(124, 46, 66, 0.44));
+    --sl-side-active-border: rgba(244, 186, 198, 0.68);
+    --sl-side-active-shadow: 0 4px 18px rgba(102, 32, 50, 0.38), inset 0 1px 0 rgba(255, 228, 234, 0.24);
+    --sl-side-swoosh: rgba(248, 214, 222, 0.74);
+    --sl-hero-bg: url('/media/themes/evening-hero.jpg');
+    --sl-hero-scrim-l: rgba(84, 40, 56, 0.34);
+    --sl-hero-scrim-m: rgba(84, 40, 56, 0.1);
+    --sl-hero-sub: #fff0e8;
+    --sl-hero-date: rgba(255, 238, 230, 0.9);
+    --sl-quote-bg: rgba(94, 48, 62, 0.44);
+    --sl-quote-border: rgba(255, 218, 200, 0.4);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(252, 232, 220, 0.92) 0%, rgba(242, 206, 192, 0.88) 100%);
+    --sl-card-shadow: 0 0 32px 6px rgba(82, 36, 52, 0.28), 0 0 18px 2px rgba(252, 202, 184, 0.24), inset 0 0 26px 4px rgba(255, 248, 244, 0.48);
+    --sl-focal-bg:
+        radial-gradient(circle at 50% 28%, rgba(255, 210, 152, 0.62), transparent 52%),
+        linear-gradient(180deg, rgba(248, 202, 162, 0.94) 0%, rgba(220, 148, 144, 0.92) 100%);
+    /* Pure golden-peach to dusty-rose sunset sunbeams — zero SVG clip art */
+    --sl-pomo-bg:
+        repeating-conic-gradient(from 0deg at 50% 48%, rgba(255, 232, 186, 0.14) 0deg 10deg, transparent 10deg 24deg),
+        radial-gradient(circle at 50% 34%, rgba(255, 224, 168, 0.74), transparent 56%),
+        linear-gradient(180deg, rgba(248, 200, 158, 0.94) 0%, rgba(226, 152, 146, 0.92) 60%, rgba(206, 128, 134, 0.92) 100%);
+    --sl-ring-fill: rgba(255, 236, 220, 0.44);
+    --sl-ring-track: rgba(214, 140, 128, 0.38);
+    --sl-discover-bg: rgba(248, 220, 210, 0.88);
+    --sl-media-bg: #5a3145;
+    --sl-search-bg: rgba(254, 236, 228, 0.86);
+    --sl-search-chip: rgba(218, 156, 148, 0.38);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(208, 152, 146, 0.88), rgba(232, 184, 174, 0.92) 24%, rgba(246, 212, 202, 0.94) 50%, rgba(232, 184, 174, 0.92) 76%, rgba(208, 152, 146, 0.88));
+    --sl-ribbon-pill-bg: rgba(254, 244, 240, 0.94);
+    --sl-inner-bg: rgba(255, 247, 244, 0.82);
+    --sl-inner-shadow: 0 4px 16px rgba(102, 48, 62, 0.07), inset 0 0 14px rgba(255, 255, 255, 0.52);
+    --sl-pill-bg: rgba(228, 178, 170, 0.44);
+    --sl-track-bg: rgba(226, 174, 166, 0.44);
+    --sl-divider-color: rgba(186, 124, 122, 0.22);
+    --sl-tile-bg: linear-gradient(180deg, #fffdfb 0%, #fceee8 100%);
+    --sl-tile-border: rgba(255, 255, 255, 0.92);
+    --sl-accent: #ad4961;
+    --sl-accent-deep: #842f46;
+    --sl-accent-light: #e89a74;
+    --sl-accent-rim: #ffd4c2;
+    --sl-accent-shadow: rgba(132, 47, 70, 0.36);
+    --sl-progress-grad: linear-gradient(90deg, #a6435a, #e28d6a);
+    --sl-text: #4a2332;
+    --sl-text-muted: #805262;
+    --sl-ribbon-l: url('/media/themes/decors/evening-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/evening-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/evening-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- SNOWY MORNING (snowy-morning) — Reference Mockup 7 ----- */
+[data-theme="snowy-morning"] {
+    --sl-bg-base: #a3bcd2;
+    --sl-bg-image:
+        radial-gradient(circle at 18% 82%, rgba(232, 244, 255, 0.56), transparent 48%),
+        radial-gradient(circle at 86% 24%, rgba(216, 234, 250, 0.46), transparent 46%),
+        linear-gradient(165deg, #b6cce0 0%, #9ab6cf 54%, #82a0bc 100%);
+    --sl-side-top: #1b2d4c;
+    --sl-side-mid: #111e34;
+    --sl-side-bottom: #1f365c;
+    --sl-side-border: rgba(150, 200, 248, 0.4);
+    --sl-side-art: url('/media/themes/snowy-sidebar-v2.jpg');
+    --sl-side-text: #eef6ff;
+    --sl-side-icon: #a6d0fa;
+    --sl-side-icon-glow: rgba(142, 198, 252, 0.6);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(108, 158, 218, 0.54), rgba(64, 108, 168, 0.28));
+    --sl-side-active-border: rgba(178, 218, 255, 0.66);
+    --sl-side-active-shadow: 0 4px 18px rgba(88, 146, 212, 0.34), inset 0 1px 0 rgba(226, 242, 255, 0.26);
+    --sl-side-swoosh: rgba(218, 238, 255, 0.78);
+    --sl-hero-bg: url('/media/themes/snowy-hero.jpg');
+    --sl-hero-scrim-l: rgba(42, 68, 96, 0.34);
+    --sl-hero-scrim-m: rgba(42, 68, 96, 0.08);
+    --sl-hero-sub: #f2f9ff;
+    --sl-hero-date: rgba(240, 248, 255, 0.92);
+    --sl-quote-bg: rgba(48, 76, 106, 0.42);
+    --sl-quote-border: rgba(226, 242, 255, 0.48);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(244, 250, 255, 0.94) 0%, rgba(226, 238, 248, 0.9) 100%);
+    --sl-card-shadow: 0 0 32px 6px rgba(48, 74, 102, 0.22), 0 0 18px 2px rgba(238, 248, 255, 0.36), inset 0 0 26px 4px rgba(255, 255, 255, 0.65);
+    --sl-focal-bg:
+        radial-gradient(circle at 50% 42%, rgba(238, 248, 255, 0.78), transparent 56%),
+        linear-gradient(180deg, rgba(188, 214, 236, 0.94) 0%, rgba(146, 180, 210, 0.92) 100%);
+    /* Real frosted snowy pine corner art + soft crystalline ice vignette */
+    --sl-pomo-bg:
+        url('/media/themes/decors/snowy-ribbon-l.png') left 4px bottom 4px / 86px auto no-repeat,
+        url('/media/themes/decors/snowy-decor-br.png') right bottom / 78px auto no-repeat,
+        radial-gradient(circle at 50% 46%, rgba(232, 245, 255, 0.78), transparent 56%),
+        linear-gradient(180deg, rgba(180, 208, 232, 0.94) 0%, rgba(136, 174, 206, 0.92) 100%);
+    --sl-ring-fill: rgba(154, 188, 218, 0.42);
+    --sl-ring-track: rgba(234, 246, 255, 0.62);
+    --sl-discover-bg: rgba(234, 244, 252, 0.88);
+    --sl-media-bg: #2f4b68;
+    --sl-search-bg: rgba(246, 251, 255, 0.88);
+    --sl-search-chip: rgba(154, 186, 214, 0.38);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(176, 202, 224, 0.88), rgba(214, 230, 244, 0.92) 24%, rgba(232, 242, 252, 0.94) 50%, rgba(214, 230, 244, 0.92) 76%, rgba(176, 202, 224, 0.88));
+    --sl-ribbon-pill-bg: rgba(248, 252, 255, 0.95);
+    --sl-inner-bg: rgba(250, 253, 255, 0.84);
+    --sl-inner-shadow: 0 4px 16px rgba(42, 70, 98, 0.07), inset 0 0 14px rgba(255, 255, 255, 0.68);
+    --sl-pill-bg: rgba(176, 204, 228, 0.44);
+    --sl-track-bg: rgba(174, 202, 226, 0.46);
+    --sl-divider-color: rgba(126, 160, 192, 0.22);
+    --sl-tile-bg: linear-gradient(180deg, #ffffff 0%, #eff7fd 100%);
+    --sl-tile-border: rgba(255, 255, 255, 0.96);
+    --sl-accent: #527ba3;
+    --sl-accent-deep: #375d82;
+    --sl-accent-light: #90b9de;
+    --sl-accent-rim: #d8eeff;
+    --sl-accent-shadow: rgba(55, 93, 130, 0.34);
+    --sl-text: #1f3850;
+    --sl-text-muted: #526e88;
+    --sl-ribbon-l: url('/media/themes/decors/snowy-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/snowy-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/snowy-decor-br.png');
+    --sl-decor-tr: none;
+}
+
+/* ----- SUMMER (cafe-chai) — Reference Mockup 8 (Sunflower Meadow) ----- */
+[data-theme="cafe-chai"] {
+    --sl-bg-base: #f2d596;
+    --sl-bg-image:
+        radial-gradient(circle at 18% 82%, rgba(255, 245, 206, 0.54), transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(255, 224, 152, 0.44), transparent 44%),
+        linear-gradient(165deg, #f6e0aa 0%, #f1d08a 54%, #e9be72 100%);
+    --sl-side-top: #3d4c2c;
+    --sl-side-mid: #2a351d;
+    --sl-side-bottom: #384726;
+    --sl-side-border: rgba(218, 198, 126, 0.36);
+    --sl-side-art: url('/media/themes/summer-sidebar-v2.jpg');
+    --sl-side-text: #fcf6e4;
+    --sl-side-icon: #edd27a;
+    --sl-side-icon-glow: rgba(242, 206, 102, 0.52);
+    --sl-side-active-bg: linear-gradient(90deg, rgba(158, 144, 70, 0.54), rgba(108, 112, 52, 0.28));
+    --sl-side-active-border: rgba(232, 212, 134, 0.62);
+    --sl-side-active-shadow: 0 4px 18px rgba(138, 126, 52, 0.32), inset 0 1px 0 rgba(255, 246, 212, 0.24);
+    --sl-side-swoosh: rgba(255, 244, 210, 0.78);
+    --sl-hero-bg: url('/media/themes/summer-hero.jpg');
+    --sl-hero-scrim-l: rgba(74, 86, 52, 0.32);
+    --sl-hero-scrim-m: rgba(74, 86, 52, 0.08);
+    --sl-hero-sub: #fffaf0;
+    --sl-hero-date: rgba(255, 248, 232, 0.92);
+    --sl-quote-bg: rgba(154, 118, 56, 0.44);
+    --sl-quote-border: rgba(255, 238, 196, 0.5);
+    --sl-quote-decor: none;
+    --sl-card-bg: linear-gradient(180deg, rgba(255, 250, 236, 0.92) 0%, rgba(253, 240, 208, 0.88) 100%);
+    --sl-card-shadow: 0 0 32px 6px rgba(178, 128, 54, 0.2), 0 0 18px 2px rgba(255, 246, 212, 0.34), inset 0 0 26px 4px rgba(255, 253, 244, 0.58);
+    --sl-focal-bg:
+        url('/media/themes/decors/summer-decor-tr.png') right top / 68px auto no-repeat,
+        repeating-conic-gradient(from 0deg at 50% 42%, rgba(247, 198, 72, 0.12) 0deg 12deg, transparent 12deg 26deg),
+        radial-gradient(circle at 50% 42%, rgba(255, 253, 236, 0.92) 0%, rgba(254, 236, 174, 0.9) 52%, rgba(248, 214, 134, 0.9) 100%);
+    /* Real watercolor sunflowers bottom-left & bottom-right + sunlit sunburst rays */
+    --sl-pomo-bg:
+        url('/media/themes/decors/summer-pomo-bl.png') left bottom / 92px auto no-repeat,
+        url('/media/themes/decors/summer-pomo-br.png') right bottom / 84px auto no-repeat,
+        repeating-conic-gradient(from 0deg at 50% 48%, rgba(247, 198, 72, 0.16) 0deg 12deg, transparent 12deg 26deg),
+        radial-gradient(circle at 50% 46%, rgba(255, 253, 236, 0.94) 0%, rgba(254, 236, 174, 0.92) 52%, rgba(248, 214, 134, 0.92) 100%);
+    --sl-ring-fill: rgba(255, 252, 236, 0.62);
+    --sl-ring-track: rgba(238, 192, 108, 0.46);
+    --sl-discover-bg: rgba(255, 248, 232, 0.88);
+    --sl-media-bg: #5c7050;
+    --sl-search-bg: rgba(255, 252, 242, 0.88);
+    --sl-search-chip: rgba(235, 194, 118, 0.34);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(244, 222, 166, 0.88), rgba(255, 246, 222, 0.92) 24%, rgba(255, 250, 236, 0.94) 50%, rgba(255, 246, 222, 0.92) 76%, rgba(244, 222, 166, 0.88));
+    --sl-ribbon-pill-bg: rgba(255, 252, 244, 0.95);
+    --sl-inner-bg: rgba(255, 253, 246, 0.84);
+    --sl-inner-shadow: 0 4px 16px rgba(164, 112, 42, 0.08), inset 0 0 14px rgba(255, 255, 255, 0.65);
+    --sl-pill-bg: rgba(244, 214, 152, 0.48);
+    --sl-track-bg: rgba(242, 206, 138, 0.48);
+    --sl-divider-color: rgba(206, 164, 96, 0.24);
+    --sl-tile-bg: linear-gradient(180deg, #fffefb 0%, #fff4dc 100%);
+    --sl-tile-border: rgba(255, 255, 255, 0.95);
+    --sl-accent: #e06b56;
+    --sl-accent-deep: #c94e42;
+    --sl-accent-light: #f3b856;
+    --sl-accent-rim: #ffe5a8;
+    --sl-accent-shadow: rgba(201, 78, 66, 0.3);
+    --sl-progress-grad: linear-gradient(90deg, #de6254, #f09c5c);
+    --sl-text: #4b341e;
+    --sl-text-muted: #826546;
+    --sl-ribbon-l: url('/media/themes/decors/summer-ribbon-l.png');
+    --sl-ribbon-r: url('/media/themes/decors/summer-ribbon-r.png');
+    --sl-decor-br: url('/media/themes/decors/summer-decor-br.png');
+    --sl-decor-tr: url('/media/themes/decors/summer-decor-tr.png');
+}
+
+/* Summer warm olive-gold harmonization for sunflower footer + apricot active pill tabs */
+[data-theme][data-theme="cafe-chai"] .sl-sidebar-footer-art {
+    filter: sepia(0.18) saturate(0.92) brightness(0.96);
+}
+
+[data-theme][data-theme="evening"] .sl-sidebar-footer-art {
+    filter: hue-rotate(42deg) saturate(0.72) brightness(0.88);
+}
+
+[data-theme][data-theme="cafe-night"] .sl-sidebar-footer-art {
+    filter: saturate(0.68) brightness(0.92);
+}
+
+[data-theme][data-theme="cafe-chai"] .autumn-pill-tabs button.active {
+    background: linear-gradient(135deg, #e7914d, #d87442) !important;
+    border-color: #cf6a3c !important;
+}
+
+/* ----- CLASSIC LIGHT (classic-light) ----- */
+[data-theme="classic-light"] {
+    --sl-bg-base: #eef2f7;
+    --sl-bg-image: linear-gradient(180deg, #f3f6fa 0%, #e7edf5 100%);
+    --sl-side-top: #1f2937;
+    --sl-side-mid: #171f2b;
+    --sl-side-bottom: #171f2b;
+    --sl-side-fade: rgba(23, 31, 43, 0.95);
+    --sl-side-art: none;
+    --sl-side-text: #e2e8f0;
+    --sl-side-icon: #94a3b8;
+    --sl-hero-bg: linear-gradient(135deg, #334155 0%, #475569 55%, #64748b 100%);
+    --sl-quote-bg: rgba(15, 23, 42, 0.36);
+    --sl-quote-decor: none;
+    --sl-card-bg: rgba(255, 255, 255, 0.94);
+    --sl-card-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 0 14px rgba(255, 255, 255, 0.8);
+    --sl-focal-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    --sl-ring-fill: rgba(255, 255, 255, 0.85);
+    --sl-ring-track: rgba(148, 163, 184, 0.35);
+    --sl-discover-bg: rgba(255, 255, 255, 0.92);
+    --sl-media-bg: #1e293b;
+    --sl-search-bg: rgba(255, 255, 255, 0.92);
+    --sl-search-chip: #e2e8f0;
+    --sl-ribbon-bg: linear-gradient(90deg, #dbe4f0, #eef3f9 50%, #dbe4f0);
+    --sl-ribbon-pill-bg: #ffffff;
+    --sl-inner-bg: #f6f8fb;
+    --sl-inner-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --sl-pill-bg: #e8eef6;
+    --sl-track-bg: #dde5f0;
+    --sl-divider-color: #e2e8f0;
+    --sl-tile-bg: #ffffff;
+    --sl-tile-border: #e2e8f0;
+    --sl-accent: #4f6482;
+    --sl-accent-deep: #33445c;
+    --sl-accent-light: #7c93b5;
+    --sl-accent-rim: #cbd5e1;
+    --sl-accent-shadow: rgba(51, 68, 92, 0.25);
+    --sl-text: #1e293b;
+    --sl-text-muted: #64748b;
+    --sl-decor-br: none;
+    --sl-decor-tr: none;
+}
+
+/* ----- CLASSIC DARK (classic-dark) ----- */
+[data-theme="classic-dark"] {
+    --sl-bg-base: #0f1218;
+    --sl-bg-image: linear-gradient(180deg, #131720 0%, #0d1016 100%);
+    --sl-side-top: #141821;
+    --sl-side-mid: #10131b;
+    --sl-side-bottom: #10131b;
+    --sl-side-fade: rgba(16, 19, 27, 0.96);
+    --sl-side-art: none;
+    --sl-side-text: #dce3ee;
+    --sl-side-icon: #93a4bd;
+    --sl-hero-bg: linear-gradient(135deg, #1e2533 0%, #273144 55%, #1a212e 100%);
+    --sl-quote-bg: rgba(15, 19, 28, 0.6);
+    --sl-quote-decor: none;
+    --sl-card-bg: rgba(24, 29, 38, 0.9);
+    --sl-card-border: 1px solid rgba(147, 164, 189, 0.16);
+    --sl-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.03);
+    --sl-focal-bg: linear-gradient(180deg, #1e2430 0%, #161b24 100%);
+    --sl-ring-fill: rgba(16, 20, 28, 0.72);
+    --sl-ring-track: rgba(147, 164, 189, 0.24);
+    --sl-discover-bg: rgba(24, 29, 38, 0.9);
+    --sl-media-bg: #0f1218;
+    --sl-search-bg: rgba(28, 34, 46, 0.9);
+    --sl-search-border: 1px solid rgba(147, 164, 189, 0.22);
+    --sl-search-text: #f1f5f9;
+    --sl-search-chip: rgba(148, 163, 184, 0.2);
+    --sl-ribbon-bg: linear-gradient(90deg, rgba(28, 34, 46, 0.9), rgba(38, 46, 62, 0.92) 50%, rgba(28, 34, 46, 0.9));
+    --sl-ribbon-pill-bg: rgba(22, 27, 36, 0.92);
+    --sl-inner-bg: rgba(16, 20, 28, 0.74);
+    --sl-pill-bg: rgba(147, 164, 189, 0.18);
+    --sl-tile-bg: rgba(26, 32, 44, 0.86);
+    --sl-tile-border: rgba(147, 164, 189, 0.16);
+    --sl-accent: #7e94b5;
+    --sl-accent-deep: #526785;
+    --sl-accent-light: #adc0dc;
+    --sl-accent-rim: #cbd5e1;
+    --sl-accent-shadow: rgba(15, 23, 42, 0.5);
+    --sl-text: #f1f5f9;
+    --sl-text-muted: #9aa7bd;
+    --sl-decor-br: none;
+    --sl-decor-tr: none;
+}
+
+/* ----- DISCOVER ADD VIDEO & SPOTIFY THEME INHERITANCE (ALL NON-AUTUMN THEMES) ----- */
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-icon-btn {
+    background: var(--sl-pill-bg, rgba(255, 255, 255, 0.14));
+    border-color: var(--sl-tile-border, rgba(255, 255, 255, 0.22));
+    color: var(--sl-text);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-icon-btn.active,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-icon-btn:hover,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-submit-btn {
+    background: linear-gradient(135deg, var(--sl-accent), var(--sl-accent-deep));
+    border-color: var(--sl-accent);
+    color: #ffffff;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-url-input,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-title-input {
+    background: var(--sl-inner-bg, rgba(255, 255, 255, 0.1));
+    border-color: var(--sl-tile-border, rgba(255, 255, 255, 0.24));
+    color: var(--sl-text);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-url-input::placeholder,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-title-input::placeholder {
+    color: var(--sl-text-muted);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-url-input:focus,
+[data-theme]:not([data-theme="cafe-mocha"]) .autumn-discover-title-input:focus {
+    border-color: var(--sl-accent);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip {
+    background: var(--sl-pill-bg, rgba(255, 255, 255, 0.12));
+    border-color: var(--sl-tile-border, rgba(255, 255, 255, 0.22));
+    color: var(--sl-text);
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip:hover {
+    background: var(--sl-accent);
+    border-color: var(--sl-accent);
+    color: #ffffff;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-spotify,
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-spotify-ready {
+    background: rgba(29, 185, 84, 0.16);
+    border-color: rgba(29, 185, 84, 0.42);
+    color: #25d366;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-spotify:hover {
+    background: #1db954;
+    border-color: #1db954;
+    color: #ffffff;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-spotify-warn {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.48);
+    color: #fbbf24;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-lb,
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-lb-ready {
+    background: rgba(232, 125, 46, 0.18);
+    border-color: rgba(232, 125, 46, 0.44);
+    color: #fb923c;
+}
+
+[data-theme]:not([data-theme="cafe-mocha"]) .sl-vibes-mode-chip.is-lb:hover {
+    background: #e87d2e;
+    border-color: #e87d2e;
+    color: #ffffff;
+}
+
+[data-theme="cafe-lavender"] .sl-vibes-mode-chip.is-lb,
+[data-theme="cafe-lavender"] .sl-vibes-mode-chip.is-lb-ready,
+[data-theme="cafe-chai"] .sl-vibes-mode-chip.is-lb,
+[data-theme="cafe-chai"] .sl-vibes-mode-chip.is-lb-ready,
+[data-theme="cafe-matcha"] .sl-vibes-mode-chip.is-lb,
+[data-theme="cafe-matcha"] .sl-vibes-mode-chip.is-lb-ready,
+[data-theme="snowy-morning"] .sl-vibes-mode-chip.is-lb,
+[data-theme="snowy-morning"] .sl-vibes-mode-chip.is-lb-ready,
+[data-theme="evening"] .sl-vibes-mode-chip.is-lb,
+[data-theme="evening"] .sl-vibes-mode-chip.is-lb-ready,
+[data-theme="classic-light"] .sl-vibes-mode-chip.is-lb,
+[data-theme="classic-light"] .sl-vibes-mode-chip.is-lb-ready {
+    color: #c2410c;
+}
+
+[data-theme="cafe-lavender"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="cafe-lavender"] .sl-vibes-mode-chip.is-spotify-ready,
+[data-theme="cafe-chai"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="cafe-chai"] .sl-vibes-mode-chip.is-spotify-ready,
+[data-theme="cafe-matcha"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="cafe-matcha"] .sl-vibes-mode-chip.is-spotify-ready,
+[data-theme="snowy-morning"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="snowy-morning"] .sl-vibes-mode-chip.is-spotify-ready,
+[data-theme="evening"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="evening"] .sl-vibes-mode-chip.is-spotify-ready,
+[data-theme="classic-light"] .sl-vibes-mode-chip.is-spotify,
+[data-theme="classic-light"] .sl-vibes-mode-chip.is-spotify-ready {
+    color: #137a37;
+}

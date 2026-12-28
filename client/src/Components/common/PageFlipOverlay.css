@@ -1,0 +1,34 @@
+.pf-overlay-host {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.pf-book-root {
+    width: 100%;
+    height: 100%;
+}
+
+.pf-page-item {
+    width: 100%;
+    height: 100%;
+    padding: 1.35rem 1.45rem 1.45rem 2.1rem;
+    color: #2b1e16;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.pf-page-item img.pf-cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

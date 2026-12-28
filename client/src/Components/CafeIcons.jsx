@@ -1,0 +1,142 @@
+import {
+    LuBookOpen,
+    LuBrain,
+    LuBriefcase,
+    LuCalendar,
+    LuCircleCheck,
+    LuCircleHelp,
+    LuClipboardList,
+    LuClock,
+    LuCloud,
+    LuCloudLightning,
+    LuCloudRain,
+    LuCoffee,
+    LuColumns2,
+    LuDroplets,
+    LuDumbbell,
+    LuFeather,
+    LuFileText,
+    LuFlame,
+    LuFlaskConical,
+    LuFlower2,
+    LuFootprints,
+    LuGraduationCap,
+    LuHandshake,
+    LuHeadphones,
+    LuHeart,
+    LuLayers,
+    LuLayoutGrid,
+    LuLeaf,
+    LuLink,
+    LuListChecks,
+    LuMic,
+    LuMoon,
+    LuNotebookPen,
+    LuOrbit,
+    LuPause,
+    LuPenTool,
+    LuPill,
+    LuPin,
+    LuPlay,
+    LuRocket,
+    LuSkipForward,
+    LuSnowflake,
+    LuSparkles,
+    LuSprout,
+    LuSquare,
+    LuSun,
+    LuSunMedium,
+    LuSunrise,
+    LuTarget,
+    LuTimer,
+    LuUmbrella,
+    LuWind,
+    LuZap,
+} from 'react-icons/lu';
+import { IoFlower, IoPlanet, IoRose } from 'react-icons/io5';
+import { FaCanadianMapleLeaf, FaCloudBolt } from 'react-icons/fa6';
+
+const ICON_MAP = {
+    // Theme emblems
+    maple: FaCanadianMapleLeaf,
+    rose: IoRose,
+    flower: IoFlower,
+    lotus: LuFlower2,
+    rocket: LuRocket,
+    planet: IoPlanet,
+    orbit: LuOrbit,
+    moon: LuMoon,
+    storm: FaCloudBolt,
+    lightning: LuCloudLightning,
+    umbrella: LuUmbrella,
+    droplet: LuDroplets,
+    rain: LuCloudRain,
+    sunset: LuSunrise,
+    sun: LuSun,
+    sunflower: LuSunMedium,
+    snowflake: LuSnowflake,
+    sprout: LuSprout,
+    leaf: LuLeaf,
+    coffee: LuCoffee,
+    sparkles: LuSparkles,
+    timer: LuTimer,
+    clock: LuClock,
+
+    // Moods & wellness
+    target: LuTarget,
+    zap: LuZap,
+    feather: LuFeather,
+    wind: LuWind,
+    brain: LuBrain,
+    heart: LuHeart,
+    handshake: LuHandshake,
+    footprints: LuFootprints,
+    pill: LuPill,
+    dumbbell: LuDumbbell,
+
+    // Productivity, notes & media
+    flame: LuFlame,
+    calendar: LuCalendar,
+    book: LuBookOpen,
+    file: LuFileText,
+    'grad-cap': LuGraduationCap,
+    clipboard: LuClipboardList,
+    briefcase: LuBriefcase,
+    pin: LuPin,
+    check: LuCircleCheck,
+    help: LuCircleHelp,
+    link: LuLink,
+    headphones: LuHeadphones,
+    mic: LuMic,
+    play: LuPlay,
+    pause: LuPause,
+    stop: LuSquare,
+    skip: LuSkipForward,
+
+    // Note templates
+    flask: LuFlaskConical,
+    split: LuColumns2,
+    checklist: LuListChecks,
+    cards: LuLayers,
+    pen: LuPenTool,
+    notebook: LuNotebookPen,
+    cloud: LuCloud,
+    grid: LuLayoutGrid,
+};
+
+export default function CafeIcon({ name, className = '', style, ...rest }) {
+    const Comp = ICON_MAP[name] || LuSparkles;
+    return (
+        <Comp
+            aria-hidden="true"
+            className={`cafe-icon${className ? ` ${className}` : ''}`}
+            style={{
+                display: 'inline-block',
+                verticalAlign: '-0.14em',
+                flexShrink: 0,
+                ...style,
+            }}
+            {...rest}
+        />
+    );
+}

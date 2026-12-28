@@ -1,0 +1,213 @@
+/* ============================================
+   QUESTIONNAIRE PAGE - ONBOARDING SETUP
+   ============================================ */
+
+.questionnaire-page-shell {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f9f3e8, #f0e7dd);
+    color: #5e4b3c;
+    padding: 2rem;
+}
+
+.questionnaire-container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.questionnaire-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.questionnaire-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.questionnaire-header p {
+    color: #8b7a6b;
+}
+
+.questionnaire-back-button {
+    margin-bottom: 1rem;
+}
+
+.questionnaire-back-button button {
+    border: 1px solid #ede0d4;
+    background: transparent;
+    color: #8b7a6b;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+}
+
+.questionnaire-back-button button:hover {
+    background: rgba(255, 252, 245, 0.7);
+}
+
+.questionnaire-progress-bar {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+}
+
+.progress-step {
+    flex: 1;
+    border: 1px solid #ede0d4;
+    background: rgba(255, 252, 245, 0.72);
+    border-radius: 12px;
+    padding: 0.75rem;
+    text-align: center;
+    color: #8b7a6b;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.progress-step.active {
+    background: #cbb59b;
+    color: white;
+    border-color: #cbb59b;
+}
+
+.questionnaire-form-card {
+    background: rgba(255, 252, 245, 0.95);
+    border: 1px solid #ede0d4;
+    border-radius: 18px;
+    padding: 1.4rem;
+    box-shadow: 0 18px 38px rgba(100, 70, 40, 0.1);
+}
+
+.questionnaire-section {
+    animation: fadeIn 0.22s ease;
+}
+
+.questionnaire-section h3 {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #ede0d4;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.questionnaire-field {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.questionnaire-field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.questionnaire-field input,
+.questionnaire-field select {
+    width: 100%;
+    border: 1px solid #ede0d4;
+    background: #faf3ec;
+    color: #5e4b3c;
+    border-radius: 12px;
+    padding: 0.75rem;
+    font: inherit;
+}
+
+.questionnaire-field input:focus,
+.questionnaire-field select:focus {
+    outline: 2px solid rgba(203, 181, 155, 0.28);
+    border-color: #cbb59b;
+}
+
+.questionnaire-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.questionnaire-option-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem;
+    background: #faf3ec;
+    border: 1px solid #ede0d4;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.82rem;
+}
+
+.questionnaire-option-item input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: #cbb59b;
+}
+
+.questionnaire-hint {
+    font-size: 0.78rem;
+    color: #8b7a6b;
+    line-height: 1.5;
+    margin: -0.2rem 0 1rem;
+}
+
+.questionnaire-message {
+    text-align: center;
+    min-height: 1.25rem;
+    color: #d9534f;
+    font-size: 0.86rem;
+    margin: 0.7rem 0;
+}
+
+.questionnaire-message.success {
+    color: #2e7d32;
+}
+
+.questionnaire-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.q-btn {
+    border: 1px solid #ede0d4;
+    background: #f3ebe1;
+    color: #5e4b3c;
+    border-radius: 999px;
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.q-btn.primary {
+    background: #cbb59b;
+    color: white;
+    border-color: #cbb59b;
+}
+
+.q-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 620px) {
+    .questionnaire-page-shell {
+        padding: 1rem;
+    }
+    .questionnaire-progress-bar {
+        display: grid;
+    }
+    .questionnaire-options-grid {
+        grid-template-columns: 1fr;
+    }
+    .questionnaire-nav-buttons {
+        flex-direction: column;
+    }
+    .q-btn {
+        width: 100%;
+    }
+}

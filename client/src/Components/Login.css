@@ -1,0 +1,445 @@
+/* ============================================
+   LOGIN PAGE - N&A STUDY SOCIETY
+   ============================================ */
+
+.login-page-shell {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--sl-bg-base, #2b1206);
+    background-image: var(
+        --sl-bg-image,
+        linear-gradient(135deg, rgba(249, 243, 232, 0.88) 0%, rgba(240, 231, 221, 0.78) 100%),
+        url('/media/autumn-bokeh-bg.jpg')
+    );
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: var(--text-primary, #5e4b3c);
+}
+
+.login-page-container {
+    max-width: 450px;
+    width: 100%;
+}
+
+.cafe-brand {
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+    margin: 0 auto 2rem;
+    padding: 0.75rem 1.5rem 0.85rem;
+    border: 1px solid rgba(var(--border-color-rgb, 237, 224, 212), 0.65);
+    border-radius: 18px;
+    background: rgba(var(--card-bg-rgb, 255, 252, 245), 0.94);
+    box-shadow: 0 10px 24px rgba(42, 26, 17, 0.14);
+    backdrop-filter: blur(12px);
+}
+
+.cafe-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    margin: 0;
+    color: var(--text-primary, #5e4b3c);
+    -webkit-text-fill-color: var(--text-primary, #5e4b3c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.cafe-brand p {
+    color: var(--text-secondary, #8b7a6b);
+    margin: 0.35rem 0 0;
+    letter-spacing: 0.08em;
+}
+
+.login-card {
+    background: rgba(var(--card-bg-rgb, 255, 252, 245), 0.94);
+    backdrop-filter: blur(12px);
+    border-radius: 32px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(var(--border-color-rgb, 237, 224, 212), 0.65);
+}
+
+.login-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background: rgba(var(--bg-secondary-rgb, 243, 235, 225), 0.85);
+    padding: 0.3rem;
+    border-radius: 60px;
+}
+
+.login-tab {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary, #8b7a6b);
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+}
+
+.login-tab.active {
+    background: var(--accent-dark, #cbb59b);
+    color: #ffffff;
+}
+
+.login-form {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.login-page-shell .input-group {
+    position: relative;
+    margin-bottom: 0.3rem;
+}
+
+.login-page-shell .input-group > i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary, #8b7a6b);
+    z-index: 2;
+}
+
+.login-page-shell .input-group input,
+.login-page-shell .input-group select {
+    width: 100%;
+    padding: 0.9rem 3.5rem 0.9rem 2.8rem;
+    border-radius: 50px;
+    border: 1px solid rgba(var(--border-color-rgb, 237, 224, 212), 0.7);
+    background: rgba(var(--bg-secondary-rgb, 250, 243, 236), 0.85);
+    font-size: 0.95rem;
+    color: var(--text-primary, #5e4b3c);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.login-page-shell .input-group input:focus {
+    border-color: var(--accent-primary, #cbb59b);
+}
+
+.login-page-shell .input-group input.error {
+    border-color: #ff4444;
+}
+
+.login-page-shell .input-group input.success {
+    border-color: #4caf50;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #8b7a6b;
+    padding: 0.45rem;
+    font-size: 1rem;
+    z-index: 3;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.password-toggle:hover {
+    color: #5e4b3c;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.field-error {
+    color: #ff4444;
+    font-size: 0.72rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.65rem;
+    display: block;
+    min-height: 0.9rem;
+    padding-left: 0.8rem;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #cbb59b;
+    color: white;
+    transition: all 0.2s;
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.forgot-link {
+    text-align: right;
+    margin-top: 0.2rem;
+}
+
+.forgot-link button {
+    background: none;
+    border: none;
+    color: #b49777;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.forgot-link button:hover {
+    text-decoration: underline;
+}
+
+.auth-notice-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.75rem 0.95rem;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+    background: #f5ede2;
+    border: 1px solid #dcc7af;
+    color: #5e4b3c;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.auth-notice-banner i {
+    color: #a87e52;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+.auth-notice-banner span {
+    flex: 1;
+}
+
+.auth-notice-close {
+    background: none;
+    border: none;
+    color: #8b7a6b;
+    cursor: pointer;
+    font-size: 1.05rem;
+    line-height: 1;
+    padding: 0 0.2rem;
+}
+
+.auth-notice-close:hover {
+    color: #5e4b3c;
+}
+
+.auth-error-message {
+    color: #d93838;
+    font-size: 0.82rem;
+    text-align: center;
+    margin-top: 0.55rem;
+    min-height: 1.1rem;
+    line-height: 1.4;
+}
+
+.auth-error-message.success {
+    color: #2e7d32;
+}
+
+.auth-inline-cta {
+    width: 100%;
+    margin-top: 0.45rem;
+    margin-bottom: 0.35rem;
+    padding: 0.65rem 1rem;
+    border-radius: 50px;
+    border: 1px solid #cbb59b;
+    background: #faf3ec;
+    color: #5e4b3c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.auth-inline-cta:hover {
+    background: #f0e4d5;
+    transform: translateY(-1px);
+}
+
+/* Forgot Password, Verify Email & Restore Modals */
+.forgot-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.forgot-modal-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    max-width: 390px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.forgot-modal-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.65rem;
+    color: #5e4b3c;
+}
+
+.modal-subtitle {
+    font-size: 0.84rem;
+    color: #7c6a5b;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.restore-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: #fff3e0;
+    border: 1px solid #f2c47d;
+    color: #9c5b00;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.forgot-modal-card input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    margin-bottom: 0.8rem;
+    outline: none;
+    color: #5e4b3c;
+}
+
+.forgot-modal-card input.otp-code-input {
+    text-align: center;
+    letter-spacing: 0.35em;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.forgot-modal-card input:focus {
+    border-color: #cbb59b;
+}
+
+.forgot-modal-msg {
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+    color: #2e7d32;
+    min-height: 1rem;
+    line-height: 1.4;
+}
+
+.forgot-modal-msg.error {
+    color: #d93838;
+}
+
+.forgot-modal-primary {
+    width: 100%;
+    padding: 0.8rem;
+    background: #cbb59b;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.forgot-modal-primary:hover:not(:disabled) {
+    filter: brightness(1.04);
+}
+
+.forgot-modal-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.modal-row-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.modal-row-actions .forgot-modal-cancel,
+.modal-row-actions .forgot-modal-secondary {
+    margin-top: 0;
+    flex: 1;
+}
+
+.forgot-modal-secondary {
+    width: 100%;
+    padding: 0.7rem;
+    background: #f6efe6;
+    border: 1px solid #e2d4c3;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #5e4b3c;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.forgot-modal-secondary:hover:not(:disabled) {
+    background: #ede1d3;
+}
+
+.forgot-modal-cancel {
+    width: 100%;
+    margin-top: 0.55rem;
+    padding: 0.75rem;
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #5e4b3c;
+    font-size: 0.85rem;
+}
+
+.forgot-modal-cancel:hover:not(:disabled) {
+    background: #faf6f1;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.5rem;
+    }
+    .cafe-brand h1 {
+        font-size: 2rem;
+    }
+}

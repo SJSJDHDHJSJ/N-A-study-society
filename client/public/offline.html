@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7c4f35" />
+    <title>Offline · N&amp;A Study Society</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(145deg, #4a2c20 0%, #7c4f35 55%, #b57b4f 100%);
+        color: #fdf6ec;
+        text-align: center;
+      }
+      .card {
+        max-width: 420px;
+        width: 100%;
+        padding: 2rem 1.75rem;
+        border-radius: 22px;
+        background: rgba(45, 24, 17, 0.72);
+        border: 1px solid rgba(253, 246, 236, 0.2);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-size: 1.45rem;
+        font-family: "Playfair Display", Georgia, serif;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: rgba(253, 246, 236, 0.85);
+      }
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.7rem 1.4rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #4a2c20;
+        background: #fdf6ec;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You’re offline right now</h1>
+      <p>
+        N&amp;A Study Society couldn’t reach the server. Check your internet connection and tap below to jump back into your workspace.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

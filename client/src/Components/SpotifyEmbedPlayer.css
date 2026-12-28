@@ -1,0 +1,524 @@
+/* ============================================
+   SPOTIFY EMBED PLAYER (IN-PLACE HOME + HIDDEN KEEPALIVE)
+   + SHARED "YOUR VIDEOS" & "YOUR PLAYLISTS" DROPDOWNS
+   ============================================ */
+
+.sl-spotify-home-slot {
+    min-height: 226px;
+    border-radius: 22px;
+    position: relative;
+    pointer-events: none;
+}
+
+.sl-spotify-host {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Home Mode: snaps pixel-perfect into #sl-spotify-home-slot (replaces Autumn Vibes card!) */
+.sl-spotify-host.is-inline {
+    position: absolute;
+    z-index: 40;
+}
+
+/* Other Pages Mode: completely invisible off-screen so audio keeps playing with ZERO popup & ZERO reload */
+.sl-spotify-host.is-hidden-keepalive {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 320px;
+    height: 152px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.sl-spotify-embed-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 0.54rem;
+    padding: 0.85rem 0.96rem 0.92rem !important;
+    border-radius: 22px !important;
+    height: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: visible !important;
+    background: var(--sl-card-bg, linear-gradient(180deg, #fae8d5 0%, #f1cea9 100%)) !important;
+    border: var(--sl-card-border, 1px solid rgba(255, 245, 234, 0.7)) !important;
+    box-shadow: var(--sl-card-shadow, 0 14px 32px rgba(18, 6, 1, 0.36)) !important;
+    color: var(--sl-text, #3a1a0a);
+}
+
+.sl-spotify-inner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.sl-spotify-embed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.sl-spotify-embed-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-width: 0;
+    flex: 1;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--sl-text, #3a1a0a);
+}
+
+.sl-spotify-brand-icon {
+    color: #1db954;
+    font-size: 1.02rem;
+    flex-shrink: 0;
+}
+
+.sl-spotify-embed-title strong {
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.sl-spotify-embed-active {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sl-text-muted, #7c4c2d);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 1px solid rgba(128, 128, 128, 0.28);
+    padding-inline-start: 0.42rem;
+}
+
+.sl-spotify-vol-row {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--sl-text, #4f2812);
+    padding: 0.15rem 0.1rem 0;
+}
+
+.sl-spotify-vol-label {
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.sl-spotify-vol-slider {
+    flex: 1;
+    min-width: 60px;
+    height: 4px;
+    accent-color: var(--sl-accent, #c95114);
+    cursor: pointer;
+}
+
+.sl-spotify-vol-pct {
+    min-width: 30px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.68rem;
+    opacity: 0.8;
+}
+
+.sl-spotify-vol-note {
+    display: block;
+    font-size: 0.62rem;
+    line-height: 1.25;
+    color: var(--sl-text-muted, #7c4c2d);
+    opacity: 0.82;
+}
+
+.sl-spotify-embed-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    flex-shrink: 0;
+}
+
+.sl-sp-icon-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: 1px solid var(--sl-tile-border, rgba(186, 122, 74, 0.28));
+    border-radius: 50%;
+    background: var(--sl-inner-bg, rgba(255, 248, 240, 0.68));
+    color: var(--sl-text, #4f2812);
+    font-size: 0.69rem;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sl-sp-icon-btn:hover,
+.sl-sp-icon-btn.active {
+    background: var(--sl-accent, #c95114);
+    border-color: var(--sl-accent, #c95114);
+    color: #ffffff;
+}
+
+.sl-spotify-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.sl-spotify-chip {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.24rem;
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-tile-border, rgba(196, 134, 86, 0.4));
+    background: var(--sl-inner-bg, rgba(255, 248, 240, 0.8));
+    color: var(--sl-text, #4b2410);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-spotify-chip:hover {
+    border-color: #1db954;
+}
+
+.sl-spotify-chip.active {
+    background: #1db954;
+    border-color: #1db954;
+    color: #ffffff;
+}
+
+.sl-spotify-add-trigger {
+    border-style: dashed;
+}
+
+.sl-spotify-add-form {
+    display: grid;
+    grid-template-columns: 1.45fr 0.9fr auto;
+    gap: 0.36rem;
+}
+
+.sl-sp-input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--sl-tile-border, rgba(186, 122, 74, 0.42));
+    background: var(--sl-inner-bg, rgba(255, 250, 244, 0.92));
+    color: var(--sl-text, #3a1a0a);
+    border-radius: 10px;
+    padding: 0.36rem 0.6rem;
+    font-size: 0.72rem;
+    outline: none;
+}
+
+.sl-sp-input::placeholder {
+    color: var(--sl-text-muted, #8c6042);
+}
+
+.sl-sp-input:focus {
+    border-color: #1db954;
+}
+
+.sl-spotify-add-submit {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 0.36rem 0.74rem;
+    background: #1db954;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sl-spotify-add-submit:hover:not(:disabled) {
+    background: #1ed760;
+}
+
+.sl-spotify-add-submit:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+}
+
+.sl-spotify-iframe-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    background: transparent;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sl-spotify-iframe-wrap iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+}
+
+/* ===== SHARED "YOUR VIDEOS" & "YOUR PLAYLISTS" DROPDOWNS ===== */
+.sl-media-dropdown {
+    position: relative;
+    display: inline-flex;
+}
+
+.sl-media-dropdown-trigger {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.sl-media-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(268px, calc(100vw - 44px));
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 0.36rem;
+    border-radius: 14px;
+    background: var(--sl-card-bg, rgba(252, 238, 222, 0.98));
+    border: var(--sl-card-border, 1px solid rgba(196, 134, 86, 0.45));
+    backdrop-filter: blur(18px) saturate(1.12);
+    -webkit-backdrop-filter: blur(18px) saturate(1.12);
+    box-shadow: 0 18px 40px rgba(12, 6, 2, 0.38);
+    z-index: 99999;
+    display: grid;
+    gap: 0.2rem;
+}
+
+/* Open inward inside the right-aligned Discover card so it never overflows horizontally */
+.autumn-discover-card .sl-media-dropdown-menu {
+    left: auto;
+    right: 0;
+    width: min(264px, calc(100vw - 48px));
+}
+
+.sl-media-dropdown-empty {
+    padding: 0.65rem 0.72rem;
+    font-size: 0.72rem;
+    line-height: 1.42;
+    color: var(--sl-text-muted, #7c4c2d);
+    overflow-wrap: break-word;
+}
+
+.sl-media-dropdown-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 0.24rem;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 0.14rem 0.2rem 0.14rem 0.38rem;
+    transition: background 0.14s ease;
+}
+
+.sl-media-dropdown-item:hover {
+    background: var(--sl-inner-bg, rgba(255, 248, 240, 0.62));
+}
+
+.sl-media-dropdown-item.active {
+    background: rgba(29, 185, 84, 0.16);
+}
+
+.autumn-discover-card .sl-media-dropdown-item.active {
+    background: rgba(var(--accent-dark-rgb), 0.2);
+}
+
+.sl-media-dropdown-pick {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--sl-text, #3a1a0a);
+    font: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.32rem 0.15rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sl-media-dropdown-pick span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sl-media-dropdown-pick i.fa-youtube {
+    color: #e62117;
+    flex-shrink: 0;
+}
+
+.sl-media-dropdown-del {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: var(--sl-text-muted, #875b3d);
+    font-size: 0.64rem;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sl-media-dropdown-del:hover {
+    background: rgba(217, 83, 79, 0.18);
+    color: #ef5350;
+}
+
+/* YouTube Video Collections inside "Your Videos" dropdown */
+.autumn-discover-card .sl-media-dropdown-menu.sl-yt-col-menu {
+    width: min(304px, calc(100vw - 36px));
+    padding: 0.45rem;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.sl-yt-col-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.sl-yt-col-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--border-color-rgb), 0.55);
+    background: var(--sl-inner-bg, rgba(255, 248, 240, 0.58));
+    overflow: hidden;
+}
+
+.sl-yt-col-pill.active {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.sl-yt-col-pill-btn {
+    border: 0;
+    background: transparent;
+    color: var(--sl-text, #4f2812);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    cursor: pointer;
+}
+
+.sl-yt-col-pill.active .sl-yt-col-pill-btn,
+.sl-yt-col-pill.active .sl-yt-col-pill-del {
+    color: #fff;
+}
+
+.sl-yt-col-pill-del {
+    border: 0;
+    background: transparent;
+    color: var(--sl-text-muted, #7c4c2d);
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 0 0.32rem 0 0;
+    cursor: pointer;
+}
+
+.sl-yt-col-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px;
+    gap: 0.25rem;
+}
+
+.sl-yt-col-input {
+    min-width: 0;
+    border: 1px solid rgba(var(--border-color-rgb), 0.6);
+    border-radius: 8px;
+    background: var(--sl-inner-bg, rgba(255, 248, 240, 0.68));
+    color: var(--sl-text, #4f2812);
+    font-size: 0.68rem;
+    padding: 0.24rem 0.45rem;
+    outline: none;
+}
+
+.sl-yt-col-add-btn {
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-dark);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.sl-yt-col-add-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sl-yt-vid-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.2;
+}
+
+.sl-yt-vid-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sl-yt-col-badge {
+    font-size: 0.6rem;
+    opacity: 0.72;
+    font-weight: 600;
+}
+
+@media (max-width: 1220px) {
+    .sl-spotify-home-slot {
+        min-height: 232px;
+    }
+}
+
+@media (max-width: 520px) {
+    .sl-spotify-add-form {
+        grid-template-columns: 1fr;
+    }
+}
