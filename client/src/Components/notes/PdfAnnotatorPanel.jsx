@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 
 const HIGHLIGHT_COLORS = ['#ffe066', '#ff99c8', '#a0f0a8', '#8ad8ff', '#ffbe7b'];
 const PEN_COLORS = ['#1d2939', '#c92a2a', '#1864ab', '#2b8a3e', '#6741d9'];
+const HIGHLIGHT_OPACITY = 0.2;
 const EMPTY_ANNOTATIONS = [];
 const TABLET_MEDIA_QUERY = '(max-width: 1024px), (pointer: coarse)';
 
@@ -53,7 +54,7 @@ function drawAnnotationStrokes(ctx, width, height, annotationStrokes) {
         ctx.lineCap = stroke.tool === 'highlight' ? 'square' : 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = stroke.tool === 'pixel-eraser' ? '#000' : stroke.color;
-        ctx.globalAlpha = stroke.tool === 'highlight' ? 0.36 : 1;
+        ctx.globalAlpha = stroke.tool === 'highlight' ? HIGHLIGHT_OPACITY : 1;
         ctx.lineWidth = annotationStrokeWidth(stroke);
         ctx.beginPath();
         ctx.moveTo(stroke.pts[0].x * width, stroke.pts[0].y * height);
@@ -115,7 +116,6 @@ const PdfPageCanvas = memo(function PdfPageCanvas({
     pageNumber,
     zoom,
     isTabletViewport,
-    pdfLocked,
     tool,
     color,
     strokeSize,
@@ -250,31 +250,42 @@ const PdfPageCanvas = memo(function PdfPageCanvas({
     const handlePointerMove = (e) => {
         if (!drawingRef.current || !drawCanvasRef.current) return;
         e.preventDefault();
-        const pt = getRelPt(e);
         const pts = activePtsRef.current;
-        const prev = pts[pts.length - 1] || pt;
-        pts.push(pt);
+        // Use the stylus samples collected between browser events when available.
+        // This keeps fast Pencil strokes continuous without waiting for another frame.
+        const coalescedEvents = e.getCoalescedEvents?.() || [];
+        const samples = coalescedEvents.length ? coalescedEvents : [e];
 
         if (tool === 'stroke-eraser') return;
 
         const canvas = drawCanvasRef.current;
         const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const rect = canvas.getBoundingClientRect();
         ctx.save();
         const isPixelEraser = tool === 'pixel-eraser';
         ctx.globalCompositeOperation = isPixelEraser ? 'destination-out' : 'source-over';
         ctx.lineCap = tool === 'highlight' ? 'square' : 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = isPixelEraser ? '#000' : color;
-        ctx.globalAlpha = tool === 'highlight' ? 0.36 : 1;
+        ctx.globalAlpha = tool === 'highlight' ? HIGHLIGHT_OPACITY : 1;
         ctx.lineWidth = tool === 'highlight'
             ? Math.max(14, strokeSize * 4)
             : isPixelEraser
                 ? Math.max(8, strokeSize * 4)
                 : strokeSize;
-        ctx.beginPath();
-        ctx.moveTo(prev.x * canvas.width, prev.y * canvas.height);
-        ctx.lineTo(pt.x * canvas.width, pt.y * canvas.height);
-        ctx.stroke();
+        for (const sample of samples) {
+            const pt = {
+                x: (sample.clientX - rect.left) / Math.max(1, rect.width),
+                y: (sample.clientY - rect.top) / Math.max(1, rect.height),
+            };
+            const prev = pts[pts.length - 1] || pt;
+            pts.push(pt);
+            ctx.beginPath();
+            ctx.moveTo(prev.x * canvas.width, prev.y * canvas.height);
+            ctx.lineTo(pt.x * canvas.width, pt.y * canvas.height);
+            ctx.stroke();
+        }
         ctx.restore();
     };
 
@@ -335,7 +346,7 @@ const PdfPageCanvas = memo(function PdfPageCanvas({
                             inset: 0,
                             width: '100%',
                             height: '100%',
-                            touchAction: pdfLocked ? 'none' : 'pan-y',
+                            touchAction: tool === 'scroll' ? 'pan-y' : 'none',
                             pointerEvents: tool === 'scroll' ? 'none' : 'auto',
                             cursor: tool === 'text'
                                 ? 'text'
@@ -833,7 +844,6 @@ export default function PdfAnnotatorPanel({
                                             pageNumber={pageNum}
                                             zoom={zoom}
                                             isTabletViewport={isTabletViewport}
-                                            pdfLocked={pdfLocked}
                                             tool={tool}
                                             color={color}
                                             strokeSize={strokeSize}
