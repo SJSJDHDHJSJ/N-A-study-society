@@ -15,8 +15,9 @@
 }
 
 .pq-card {
-    margin-bottom: 1rem;
-    padding: 1.05rem 1.2rem;
+    width: min(960px, calc(100% - 2rem));
+    margin: 0 auto 0.75rem;
+    padding: 0.72rem 0.85rem 0.78rem;
     border-radius: 18px;
     background: rgba(var(--card-bg-rgb, 255, 250, 244), 0.92);
     border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.55);
@@ -29,12 +30,12 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.45rem;
 }
 
 .pq-head h3 {
-    margin: 0.25rem 0 0;
-    font-size: 1.05rem;
+    margin: 0.12rem 0 0;
+    font-size: 0.98rem;
     font-family: 'Playfair Display', Georgia, serif;
 }
 
@@ -50,11 +51,11 @@
 
 .pq-progress-track {
     width: 100%;
-    height: 6px;
+    height: 4px;
     border-radius: 999px;
     background: rgba(var(--border-color-rgb, 214, 186, 156), 0.35);
     overflow: hidden;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.55rem;
 }
 
 .pq-progress-fill {
@@ -66,8 +67,8 @@
 
 .pq-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 0.65rem;
 }
 
 .pq-field {
@@ -80,12 +81,12 @@
 
 .pq-field input,
 .pq-field select {
-    padding: 0.52rem 0.7rem;
+    padding: 0.38rem 0.58rem;
     border-radius: 10px;
     border: 1px solid rgba(var(--border-color-rgb, 214, 186, 156), 0.6);
     background: rgba(var(--bg-secondary-rgb, 250, 243, 236), 0.75);
     color: var(--text-primary);
-    font-size: 0.86rem;
+    font-size: 0.82rem;
 }
 
 .pq-step3 {
@@ -135,7 +136,7 @@
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
-    margin-top: 0.85rem;
+    margin-top: 0.55rem;
 }
 
 .pq-btn {
@@ -143,8 +144,8 @@
     background: transparent;
     color: var(--text-primary);
     border-radius: 999px;
-    padding: 0.44rem 0.95rem;
-    font-size: 0.82rem;
+    padding: 0.36rem 0.78rem;
+    font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
 }
@@ -153,4 +154,27 @@
     background: var(--accent-dark);
     border-color: var(--accent-dark);
     color: #fff;
+}
+
+@media (max-width: 640px) {
+    .pq-card {
+        width: calc(100% - 1rem);
+        padding: 0.65rem;
+    }
+
+    .pq-head {
+        align-items: center;
+    }
+
+    .pq-head h3 {
+        font-size: 0.88rem;
+    }
+
+    .pq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pq-actions {
+        flex-wrap: wrap;
+    }
 }
