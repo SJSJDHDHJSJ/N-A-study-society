@@ -5638,3 +5638,53 @@
         justify-content: flex-end;
     }
 }
+
+/* Size the notebook page from its selected paper orientation on touch screens. */
+@media (max-width: 1024px) {
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container {
+        width: min(100%, 794px);
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 210 / 297;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.is-landscape {
+        width: min(100%, 1020px);
+        min-height: 0 !important;
+        aspect-ratio: 297 / 210 !important;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor {
+        min-height: 0;
+        padding: clamp(0.9rem, 3.5vw, 1.5rem) !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.paper-college .notes-editor,
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.paper-wide .notes-editor {
+        padding-left: clamp(2.5rem, 9vw, 3.1rem) !important;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .page-controls {
+        gap: 0.35rem;
+        width: fit-content;
+        max-width: calc(100% - 1rem);
+        padding: 0.35rem 0.55rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container {
+        width: calc(100% - 0.5rem);
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.is-landscape {
+        width: calc(100% - 0.5rem);
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .page-controls .page-btn {
+        min-height: 38px;
+        padding: 0.35rem 0.5rem;
+    }
+}
