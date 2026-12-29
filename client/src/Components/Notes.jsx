@@ -1944,7 +1944,7 @@ export default function Notes() {
         });
     };
 
-    // ===== IMPORT & EXPORT (WITH CLOUDINARY UPLOAD + LOCAL FALLBACK) =====
+    // ===== IMPORT & EXPORT (CLOUD UPLOAD + LOCAL FALLBACK) =====
     const insertMovableImage = (src, label = 'Image') => {
         const probe = new Image();
         const place = (natW, natH) => {
