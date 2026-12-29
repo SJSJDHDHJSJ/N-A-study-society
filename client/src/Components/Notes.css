@@ -5688,3 +5688,79 @@
         padding: 0.35rem 0.5rem;
     }
 }
+
+@media (max-width: 1024px) and (orientation: portrait) {
+    .notes-page.autumn-notes-bento .notes-studio-main {
+        width: 100%;
+        min-width: 0;
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notepad-header-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.55rem clamp(0.65rem, 3vw, 1rem);
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notepad-heading {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notepad-page-title-badge {
+        max-width: 100%;
+        margin-left: auto;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-toolbar-shell {
+        width: calc(100% - 1rem);
+        max-width: 900px;
+        margin: 0 auto 0.7rem;
+        padding: 0.4rem;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-toolbar {
+        max-height: min(42svh, 360px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        align-content: flex-start;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container {
+        width: calc(100% - 1rem);
+        max-width: 794px;
+        margin-inline: auto;
+        border-radius: 8px;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.is-landscape {
+        width: calc(100% - 1rem);
+        max-width: 1020px;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .page-controls {
+        margin: 0.55rem auto 0.25rem;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container {
+        width: calc(100% - 0.65rem);
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.is-landscape {
+        width: calc(100% - 0.65rem);
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor {
+        padding: 0.85rem !important;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.paper-college .notes-editor,
+    .notes-page.autumn-notes-bento .notes-studio-main .notes-editor-container.paper-wide .notes-editor {
+        padding-left: 2.55rem !important;
+    }
+}
