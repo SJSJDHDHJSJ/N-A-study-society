@@ -5577,3 +5577,59 @@
     border-radius: 999px;
     white-space: nowrap;
 }
+
+/* Keep the Notepad tabs easy to reach in tablet portrait and narrow layouts. */
+@media (max-width: 1024px) and (orientation: portrait) {
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tabs-bar {
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tabs-group {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tabs-group::-webkit-scrollbar {
+        display: none;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tab-btn {
+        flex: 0 0 auto;
+        min-height: 40px;
+        padding-inline: 0.7rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tabs-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tabs-group {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-tab-btn {
+        flex: 0 0 auto;
+        min-height: 42px;
+        padding-inline: 0.72rem;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main .toolbar-persistent-actions {
+        width: 100%;
+        flex: 0 0 auto;
+        justify-content: flex-end;
+    }
+}
