@@ -63,6 +63,7 @@ export default function Profilesettings() {
     const [deleteError, setDeleteError] = useState('');
     const [deletingAccount, setDeletingAccount] = useState(false);
     const [pwaState, setPwaState] = useState(() => getPwaState());
+    const [showPwaUninstallHelp, setShowPwaUninstallHelp] = useState(false);
 
     useEffect(() => {
         return subscribePwaState(setPwaState);
@@ -439,9 +440,26 @@ export default function Profilesettings() {
                                 <div className="profile-panel" style={{ marginTop: '1rem' }}>
                                     <h3><i className="fas fa-mobile-screen-button" /> Install Study Cafe App</h3>
                                     {pwaState.isInstalled ? (
-                                        <p style={{ margin: 0, opacity: 0.85, fontSize: '0.92rem' }}>
-                                            <i className="fas fa-circle-check" /> Study Cafe is installed as an app on this device.
-                                        </p>
+                                        <div style={{ display: 'grid', gap: '0.65rem' }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+                                                <p style={{ margin: 0, opacity: 0.85, fontSize: '0.92rem' }}>
+                                                    <i className="fas fa-circle-check" /> Study Cafe is installed on this device.
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    className="profile-btn"
+                                                    aria-expanded={showPwaUninstallHelp}
+                                                    onClick={() => setShowPwaUninstallHelp((visible) => !visible)}
+                                                >
+                                                    <i className="fas fa-trash-can" /> {showPwaUninstallHelp ? 'Hide uninstall steps' : 'Uninstall app'}
+                                                </button>
+                                            </div>
+                                            {showPwaUninstallHelp && (
+                                                <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.55 }}>
+                                                    Remove Study Cafe from your device: on iPad/iPhone, touch and hold its Home Screen icon, then choose <strong>Remove App</strong>; on Android, touch and hold the icon and choose <strong>Uninstall</strong>; on Windows or macOS, right-click the app in the Start menu, Applications, or Dock and choose <strong>Uninstall</strong> or <strong>Remove</strong>. You can also remove it from your browser&apos;s installed apps list. Open Study Cafe in the browser again to install it later.
+                                                </p>
+                                            )}
+                                        </div>
                                     ) : pwaState.canInstall ? (
                                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
                                             <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem' }}>
@@ -460,13 +478,11 @@ export default function Profilesettings() {
                                                 <i className="fas fa-download" /> Install app
                                             </button>
                                         </div>
-                                    ) : pwaState.isIos ? (
-                                        <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.5 }}>
-                                            On iPad or iPhone Safari, tap the <strong>Share</strong> button and choose <strong>Add to Home Screen</strong> to use Study Cafe like a native app.
-                                        </p>
                                     ) : (
                                         <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.5 }}>
-                                            Open Study Cafe in Chrome, Edge, or Safari over HTTPS and use the browser&apos;s <strong>Install app</strong> / <strong>Add to Home Screen</strong> option to launch it full-screen.
+                                            {pwaState.isIos
+                                                ? 'To install on iPad or iPhone, open Study Cafe in Safari and use Share, then Add to Home Screen.'
+                                                : 'Install is not available in this browser or context yet. Open Study Cafe in a supported browser over HTTPS and try again.'}
                                         </p>
                                     )}
                                 </div>
