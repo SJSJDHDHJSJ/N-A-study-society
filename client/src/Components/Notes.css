@@ -5764,3 +5764,33 @@
         padding-left: 2.55rem !important;
     }
 }
+
+/* Keep the portrait workspace in one column even when wider desktop rules are loaded. */
+@media (max-width: 1024px) {
+    .notes-page.autumn-notes-bento .notes-container.notes-studio-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        gap: 0 !important;
+        overflow-x: clip !important;
+    }
+
+    .notes-page.autumn-notes-bento .notes-studio-main,
+    .notes-page.autumn-notes-bento .notes-studio-main .notepad-card {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .notes-page.autumn-notes-bento .notes-tools-column.is-collapsed,
+    .notes-page.autumn-notes-bento .notes-studio-sidebar {
+        display: none !important;
+    }
+}
