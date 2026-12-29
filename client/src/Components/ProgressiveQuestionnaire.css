@@ -1,4 +1,7 @@
-.pq-minimized-bar {
+.container > :not(.cafe-ambience).pq-minimized-bar {
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    margin: 0 auto 0.9rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -14,8 +17,10 @@
     font-weight: 600;
 }
 
-.pq-card {
-    width: min(960px, calc(100% - 2rem));
+.container > :not(.cafe-ambience).pq-card {
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: none;
     margin: 0 auto 0.75rem;
     padding: 0.72rem 0.85rem 0.78rem;
     border-radius: 18px;
@@ -157,7 +162,12 @@
 }
 
 @media (max-width: 640px) {
-    .pq-card {
+    .container > :not(.cafe-ambience).pq-minimized-bar {
+        width: calc(100% - 1rem);
+        padding: 0.65rem;
+    }
+
+    .container > :not(.cafe-ambience).pq-card {
         width: calc(100% - 1rem);
         padding: 0.65rem;
     }

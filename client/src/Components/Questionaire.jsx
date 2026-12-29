@@ -144,14 +144,14 @@ export default function Questionaire() {
             <div className="questionnaire-container">
                 <div className="questionnaire-header">
                     <h1>
-                        <i className="fas fa-mug-hot" /> Set up Study Cafe
+                        <i className="fas fa-mug-hot" /> Set up Study Society
                     </h1>
                     <p>A quick setup so your dashboard feels like yours.</p>
                 </div>
 
                 <div className="questionnaire-back-button">
-                    <button type="button" onClick={() => navigate('/options')}>
-                        <i className="fas fa-arrow-left" /> Back to Options
+                    <button type="button" onClick={() => navigate('/')}>
+                        <i className="fas fa-arrow-left" /> Back to Dashboard
                     </button>
                 </div>
 
