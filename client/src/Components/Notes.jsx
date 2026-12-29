@@ -4713,6 +4713,7 @@ export default function Notes() {
                                                                     onPointerDown={(e) => {
                                                                         e.stopPropagation();
                                                                         e.preventDefault();
+                                                                        e.currentTarget.setPointerCapture?.(e.pointerId);
                                                                         const containerRect =
                                                                             editorContainerRef.current?.getBoundingClientRect();
                                                                         if (!containerRect) return;
@@ -4764,6 +4765,7 @@ export default function Notes() {
                                                                         onPointerDown={(e) => {
                                                                             e.stopPropagation();
                                                                             e.preventDefault();
+                                                                            e.currentTarget.setPointerCapture?.(e.pointerId);
                                                                             dragStateRef.current = {
                                                                                 kind: 'decor-resize',
                                                                                 corner,
@@ -4816,6 +4818,8 @@ export default function Notes() {
                                                 className="sticky-note-header"
                                                 onPointerDown={(e) => {
                                                     if (e.button === 2) return;
+                                                    e.preventDefault();
+                                                    e.currentTarget.setPointerCapture?.(e.pointerId);
                                                     dragStateRef.current = {
                                                         kind: 'sticky-move',
                                                         id: note.id,
@@ -4946,6 +4950,7 @@ export default function Notes() {
                                                         onPointerDown={(e) => {
                                                             e.stopPropagation();
                                                             e.preventDefault();
+                                                            e.currentTarget.setPointerCapture?.(e.pointerId);
                                                             const card = e.currentTarget.closest('.sticky-note-card');
                                                             const rect = card?.getBoundingClientRect();
                                                             if (!rect) return;
@@ -4982,6 +4987,7 @@ export default function Notes() {
                                                         onPointerDown={(e) => {
                                                             e.stopPropagation();
                                                             e.preventDefault();
+                                                            e.currentTarget.setPointerCapture?.(e.pointerId);
                                                             dragStateRef.current = {
                                                                 kind: 'sticky-resize',
                                                                 id: note.id,
@@ -5015,6 +5021,7 @@ export default function Notes() {
                                             onPointerDown={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
+                                                e.currentTarget.setPointerCapture?.(e.pointerId);
                                                 const cell = getActiveTableCell();
                                                 const wrapper = cell?.closest('.notes-table-resizable');
                                                 if (!wrapper) return;
@@ -5102,6 +5109,8 @@ export default function Notes() {
                                         className="note-tool-overlay ruler-overlay"
                                         style={{ left: `${rulerPos.x}px`, top: `${rulerPos.y}px` }}
                                         onPointerDown={(e) => {
+                                            e.preventDefault();
+                                            e.currentTarget.setPointerCapture?.(e.pointerId);
                                             dragStateRef.current = {
                                                 kind: 'ruler',
                                                 target: e.currentTarget,
@@ -5124,6 +5133,8 @@ export default function Notes() {
                                             top: `${protractorPos.y}px`,
                                         }}
                                         onPointerDown={(e) => {
+                                            e.preventDefault();
+                                            e.currentTarget.setPointerCapture?.(e.pointerId);
                                             dragStateRef.current = {
                                                 kind: 'protractor',
                                                 target: e.currentTarget,
