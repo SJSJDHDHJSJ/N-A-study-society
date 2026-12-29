@@ -544,6 +544,10 @@
     pointer-events: auto;
 }
 
+.notes-decor-layer.active .decor-item {
+    touch-action: none;
+}
+
 .decor-item {
     position: absolute;
     display: flex;

@@ -4615,6 +4615,8 @@ export default function Notes() {
                                                     setSelectedStickyId(null);
                                                     if (e.button === 2) return;
                                                     if (item.locked) return;
+                                                    e.preventDefault();
+                                                    e.currentTarget.setPointerCapture?.(e.pointerId);
                                                     dragStateRef.current = {
                                                         kind: 'decor-move',
                                                         id: item.id,
