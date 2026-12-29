@@ -74,9 +74,16 @@ function createDefaultRoutine(dayType) {
 
 function splitTime(str) {
     const clean = String(str || '').trim();
-    const match = /^(\d{1,2}(?::\d{2})?)\s*(AM|PM)?$/i.exec(clean);
-    if (!match) return { time: clean || '9:00', meridiem: 'AM' };
-    return { time: match[1], meridiem: (match[2] || 'AM').toUpperCase() };
+    const meridiems = clean.match(/\b(?:AM|PM)\b/gi) || [];
+    const time = clean.replace(/\b(?:AM|PM)\b/gi, '').trim();
+    if (!/^\d{1,2}(?::\d{2})?$/.test(time)) {
+        return { time: time || '9:00', meridiem: meridiems.at(-1)?.toUpperCase() || 'AM' };
+    }
+    return { time, meridiem: meridiems.at(-1)?.toUpperCase() || 'AM' };
+}
+
+function cleanRoutineTimeInput(value) {
+    return String(value || '').replace(/\b(?:AM|PM)\b/gi, '').trim();
 }
 
 function parseMinutes(str) {
@@ -1708,12 +1715,12 @@ export default function Timetable() {
                                             >
                                                 <div className="time-range-control">
                                                     <div className="time-input-group">
-                                                        <input value={startParts.time} onChange={(e) => updateRoutineItem(idx, { time: `${e.target.value} ${startParts.meridiem}` })} />
+                                                        <input value={startParts.time} onChange={(e) => updateRoutineItem(idx, { time: `${cleanRoutineTimeInput(e.target.value)} ${startParts.meridiem}` })} />
                                                         <button type="button" className="time-meridiem" onClick={() => updateRoutineItem(idx, { time: `${startParts.time} ${startParts.meridiem === 'AM' ? 'PM' : 'AM'}` })}>{startParts.meridiem}</button>
                                                     </div>
                                                     <span className="time-range-divider">to</span>
                                                     <div className="time-input-group">
-                                                        <input value={endParts.time} onChange={(e) => updateRoutineItem(idx, { endTime: `${e.target.value} ${endParts.meridiem}` })} />
+                                                        <input value={endParts.time} onChange={(e) => updateRoutineItem(idx, { endTime: `${cleanRoutineTimeInput(e.target.value)} ${endParts.meridiem}` })} />
                                                         <button type="button" className="time-meridiem" onClick={() => updateRoutineItem(idx, { endTime: `${endParts.time} ${endParts.meridiem === 'AM' ? 'PM' : 'AM'}` })}>{endParts.meridiem}</button>
                                                     </div>
                                                 </div>
