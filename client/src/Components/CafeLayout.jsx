@@ -1289,7 +1289,7 @@ export default function CafeLayout({
                                                 className="autumn-discover-submit-btn"
                                                 disabled={addingVideo}
                                                 onClick={() => localVideoInputRef.current?.click()}
-                                                title="Upload a downloaded video from your folder (Cloudinary)"
+                                                title="Upload a downloaded video from your folder"
                                             >
                                                 <i className="fas fa-folder-open" />{' '}
                                                 {addingVideo ? 'Uploading...' : 'From Folder'}

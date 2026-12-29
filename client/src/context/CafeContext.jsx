@@ -22,6 +22,7 @@ import {
     getAuthToken,
     setAuthToken,
 } from '../config/api';
+import { showDeviceNotification } from '../utils/deviceNotifications';
 
 const CURRENT_USER_KEY = 'studyCafeCurrentUser';
 const PROFILE_KEY = 'studyCafeUserProfile';
@@ -478,19 +479,18 @@ export default function CafeProvider({ children }) {
             document.visibilityState === 'hidden'
         ) {
             try {
-                const desktopNotification = new Notification(item.title, {
+                showDeviceNotification(item.title, {
                     body: item.message,
                     icon: '/icons/icon-192.png',
                     tag: item.id,
+                }).then((shown) => {
+                    if (!shown) {
+                        showToast('Device notification unavailable', 'Study Cafe could not display a system notification.', 'warning');
+                    }
                 });
-                desktopNotification.onclick = () => window.focus();
                 desktopNotificationSent = true;
-            } catch (error) {
-                showToast(
-                    'Desktop notification unavailable',
-                    error instanceof Error ? error.message : 'This browser could not display the notification.',
-                    'warning'
-                );
+            } catch {
+                desktopNotificationSent = false;
             }
         }
         if (options.broadcast !== false && user?.id) {

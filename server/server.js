@@ -74,7 +74,7 @@ app.use((error, req, res, _next) => {
   if (error?.name === "MulterError") {
     const msg =
       error.code === "LIMIT_FILE_SIZE"
-        ? "File is too large. Maximum allowed size is 10 MB."
+        ? "File is too large for this upload."
         : error.message;
     return res.status(400).json({ error: msg });
   }

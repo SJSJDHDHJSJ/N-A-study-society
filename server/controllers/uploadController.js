@@ -33,8 +33,7 @@ const uploadImage = async (req, res) => {
 
     if (!isCloudinaryConfigured()) {
       return res.status(503).json({
-        error:
-          "Cloudinary is not configured yet. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env.",
+        error: "Image uploads are temporarily unavailable. Please try again later.",
       });
     }
 
@@ -72,7 +71,7 @@ const uploadImage = async (req, res) => {
     }
 
     return res.status(200).json({
-      message: "Image uploaded successfully to Cloudinary",
+      message: "Image uploaded successfully",
       image: {
         id: record._id.toString(),
         url: record.url,
@@ -85,7 +84,7 @@ const uploadImage = async (req, res) => {
   } catch (error) {
     console.error("Cloudinary upload error:", error);
     return res.status(500).json({
-      error: error.message || "Failed to upload image to Cloudinary.",
+      error: "Image upload failed. Please try again.",
     });
   }
 };
@@ -98,8 +97,7 @@ const uploadMediaFile = async (req, res) => {
 
     if (!isCloudinaryConfigured()) {
       return res.status(503).json({
-        error:
-          "Cloudinary is not configured yet. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env.",
+        error: "File uploads are temporarily unavailable. Please try again later.",
       });
     }
 
@@ -133,7 +131,7 @@ const uploadMediaFile = async (req, res) => {
     });
 
     return res.status(200).json({
-      message: "File uploaded successfully to Cloudinary",
+      message: "File uploaded successfully",
       file: {
         id: record._id.toString(),
         url: record.url,
@@ -149,7 +147,7 @@ const uploadMediaFile = async (req, res) => {
   } catch (error) {
     console.error("Cloudinary file upload error:", error);
     return res.status(500).json({
-      error: error.message || "Failed to upload file to Cloudinary.",
+      error: "File upload failed. Please try again.",
     });
   }
 };
@@ -184,7 +182,7 @@ const deleteUpload = async (req, res) => {
     }
 
     await Upload.findByIdAndDelete(record._id);
-    return res.status(200).json({ message: "Image deleted from Cloudinary and database." });
+    return res.status(200).json({ message: "Image deleted successfully." });
   } catch (error) {
     console.error("Delete upload error:", error);
     return res.status(500).json({ error: "Failed to delete upload." });

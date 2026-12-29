@@ -73,7 +73,7 @@ export async function apiRequest(path, { method = 'GET', body, formData, auth = 
 export async function uploadImageToCloud(fileOrBlob, kind = 'note-image', filename = 'image.png') {
     const token = getAuthToken();
     if (!token) {
-        return { ok: false, error: 'Sign in to upload images to Cloudinary.' };
+        return { ok: false, error: 'Sign in to upload images.' };
     }
     const formData = new FormData();
     if (fileOrBlob instanceof File) {
@@ -100,7 +100,7 @@ export async function uploadImageToCloud(fileOrBlob, kind = 'note-image', filena
 export async function uploadFileToCloud(fileOrBlob, kind = 'document', filename = 'file') {
     const token = getAuthToken();
     if (!token) {
-        return { ok: false, error: 'Sign in to upload files to Cloudinary.' };
+        return { ok: false, error: 'Sign in to upload files.' };
     }
     const formData = new FormData();
     if (fileOrBlob instanceof File) {

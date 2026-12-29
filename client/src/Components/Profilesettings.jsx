@@ -154,11 +154,11 @@ export default function Profilesettings() {
         setAvatarUploading(false);
         e.target.value = '';
         if (!uploaded.ok || !uploaded.url) {
-            showToast('Avatar upload failed', uploaded.error || 'Check Cloudinary config or sign in.', 'warning');
+            showToast('Avatar upload failed', uploaded.error || 'Please check your connection and try again.', 'warning');
             return;
         }
         updateProfile({ avatarUrl: uploaded.url, photoURL: uploaded.url }, { localOnly: true });
-        showToast('Avatar updated', 'Profile picture uploaded to Cloudinary!', 'success');
+        showToast('Image uploaded', 'Your profile picture was updated.', 'success');
     };
 
     const toggleActivityFlag = (key) => {
@@ -390,7 +390,7 @@ export default function Profilesettings() {
                                                 onClick={() => avatarInputRef.current?.click()}
                                             >
                                                 <i className="fas fa-camera" />{' '}
-                                                {avatarUploading ? 'Uploading avatar...' : 'Upload avatar (Cloudinary)'}
+                                                {avatarUploading ? 'Uploading avatar...' : 'Upload avatar'}
                                             </button>
                                             <button type="button" className="profile-btn" onClick={() => navigate('/questionnaire')}>
                                                 <i className="fas fa-sliders" /> Re-open questionnaire

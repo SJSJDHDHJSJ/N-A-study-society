@@ -4,6 +4,7 @@ import MealScannerPanel, { MealDetailStrip } from './health/MealScannerPanel';
 import BluetoothTreadmillPanel from './health/BluetoothTreadmillPanel';
 import { useCafe } from '../context/useCafe';
 import { getLocalDateKey } from '../context/cafeConstants';
+import { showDeviceNotification } from '../utils/deviceNotifications';
 import './Physicalhealth.css';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -575,7 +576,11 @@ export default function Physicalhealth() {
                         showToast('Medication reminder', detail, 'info');
                         if ('Notification' in window && Notification.permission === 'granted') {
                             try {
-                                new Notification('Study Cafe reminder', { body: detail });
+                                showDeviceNotification('Study Cafe reminder', {
+                                    body: detail,
+                                    icon: '/icons/icon-192.png',
+                                    tag: noticeKey,
+                                });
                             } catch {
                                 // Ignore notification errors in restricted contexts
                             }
@@ -752,7 +757,7 @@ export default function Physicalhealth() {
             showToast(
                 permission === 'granted' ? 'Notifications enabled' : 'Notifications off',
                 permission === 'granted'
-                    ? 'Medication reminders can show while this site is open.'
+                    ? 'Medication reminders can show while Study Cafe is in the background.'
                     : 'You can still use in-page reminders.',
                 permission === 'granted' ? 'success' : 'warning'
             );

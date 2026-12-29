@@ -1824,7 +1824,7 @@ export default function Notes() {
         showToast(
             'Graph inserted',
             finalSrc.startsWith('http')
-                ? 'Uploaded to Cloudinary as a movable image layer.'
+                ? 'Image uploaded and added as a movable layer.'
                 : 'Added as a movable image layer.',
             'success'
         );
@@ -2013,13 +2013,13 @@ export default function Notes() {
         }
         const uploaded = await uploadImageToCloud(uploadFile, 'study-cafe/notepad-stickers');
         if (!uploaded?.ok || !uploaded?.url) {
-            showToast('Sticker upload failed', 'Image stickers are saved through Cloudinary only. Please try again.', 'warning');
+            showToast('Sticker upload failed', 'Could not upload this image. Please try again.', 'warning');
             return;
         }
         const savedSticker = { id: `custom-sticker-${Date.now()}`, src: uploaded.url, label: file.name.replace(/\.[^.]+$/, '') || 'My sticker' };
         setCustomStickers((items) => [savedSticker, ...items]);
         addDecorItem({ type: 'image', src: savedSticker.src, alt: savedSticker.label, width: 140, height: 140 });
-        showToast('Sticker saved', 'Saved to your Cloudinary sticker library and placed on this page.', 'success');
+        showToast('Image uploaded', 'Sticker saved and placed on this page.', 'success');
     };
 
     const handleCustomStickerUpload = (e) => {
@@ -2662,7 +2662,7 @@ export default function Notes() {
             applyImportedDocToPages(parsed);
             uploadFileToCloud(file, 'document').then((uploaded) => {
                 if (uploaded?.ok && uploaded.url) {
-                    showToast('Saved to Cloudinary', `${file.name} backed up to your cloud uploads.`, 'info');
+                    showToast('File uploaded', `${file.name} was saved to your uploads.`, 'info');
                 }
             });
         } catch (err) {
