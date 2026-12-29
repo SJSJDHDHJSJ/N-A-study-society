@@ -1,4 +1,5 @@
 let deferredPrompt = null;
+let installedInCurrentSession = false;
 const listeners = new Set();
 
 function notifyListeners() {
@@ -31,7 +32,7 @@ export function isIosDevice() {
 export function getPwaState() {
   return {
     canInstall: Boolean(deferredPrompt),
-    isInstalled: isRunningStandalone(),
+    isInstalled: isRunningStandalone() || installedInCurrentSession,
     isIos: isIosDevice(),
   };
 }
@@ -60,12 +61,14 @@ export function registerPwa() {
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
+    installedInCurrentSession = false;
     deferredPrompt = event;
     notifyListeners();
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
+    installedInCurrentSession = true;
     notifyListeners();
   });
 

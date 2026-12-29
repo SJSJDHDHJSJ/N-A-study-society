@@ -466,48 +466,36 @@ export default function Profilesettings() {
                                     ) : (
                                         <div style={{ display: 'grid', gap: '0.65rem' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-                                                {pwaState.canInstall ? (
-                                                    <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem' }}>
-                                                        Install Study Cafe on your home screen or desktop for full-screen focus mode.
-                                                    </p>
-                                                ) : (
-                                                    <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.5 }}>
-                                                        {pwaState.isIos
+                                                <p style={{ margin: 0, opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.5 }}>
+                                                    {pwaState.canInstall
+                                                        ? 'Install Study Cafe on your home screen or desktop for full-screen focus mode.'
+                                                        : pwaState.isIos
                                                             ? 'Install Study Cafe from Safari using Share, then Add to Home Screen.'
-                                                            : 'If Study Cafe is installed, use these steps to remove it. Otherwise, install it from your browser app menu when available.'}
-                                                    </p>
-                                                )}
-                                                {pwaState.canInstall && (
-                                                    <button
-                                                        type="button"
-                                                        className="profile-btn primary"
-                                                        onClick={async () => {
+                                                            : 'Install Study Cafe from your browser’s app menu when available.'}
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    className="profile-btn primary"
+                                                    onClick={async () => {
+                                                        if (pwaState.canInstall) {
                                                             const result = await promptPwaInstall();
                                                             if (result?.outcome === 'accepted') {
                                                                 showToast('App installed', 'Study Cafe was added to your device.', 'success');
                                                             }
-                                                        }}
-                                                    >
-                                                        <i className="fas fa-download" /> Install app
-                                                    </button>
-                                                )}
-                                                <button
-                                                    type="button"
-                                                    className="profile-btn"
-                                                    aria-expanded={showPwaUninstallHelp}
-                                                    onClick={() => setShowPwaUninstallHelp((visible) => !visible)}
+                                                            return;
+                                                        }
+                                                        showToast(
+                                                            'Install Study Cafe',
+                                                            pwaState.isIos
+                                                                ? 'In Safari, tap Share, then Add to Home Screen.'
+                                                                : 'Use your browser’s app menu to install Study Cafe when the install option is available.',
+                                                            'info'
+                                                        );
+                                                    }}
                                                 >
-                                                    <i className="fas fa-trash-can" /> {showPwaUninstallHelp ? 'Hide uninstall steps' : 'Uninstall app'}
+                                                    <i className="fas fa-download" /> Install app
                                                 </button>
                                             </div>
-                                            {showPwaUninstallHelp && (
-                                                <ul style={{ margin: 0, paddingLeft: '1.25rem', opacity: 0.85, fontSize: '0.9rem', lineHeight: 1.6 }}>
-                                                    <li><strong>iPad or iPhone:</strong> Touch and hold the Home Screen icon, then tap <strong>Remove App</strong>.</li>
-                                                    <li><strong>Android:</strong> Touch and hold the icon, then tap <strong>Uninstall</strong>.</li>
-                                                    <li><strong>Windows or macOS:</strong> Right-click the app in the Start menu, Applications, or Dock, then choose <strong>Uninstall</strong> or <strong>Remove</strong>.</li>
-                                                    <li><strong>Browser:</strong> Remove Study Cafe from the browser&apos;s installed apps list.</li>
-                                                </ul>
-                                            )}
                                         </div>
                                     )}
                                 </div>
